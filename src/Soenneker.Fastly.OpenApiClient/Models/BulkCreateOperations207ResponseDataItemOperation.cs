@@ -31,6 +31,8 @@ namespace Soenneker.Fastly.OpenApiClient.Models
             else if (parseNode.GetChildNode("method") is { } nullNodeMethod && nullNodeMethod.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Method = null;
             if (parseNode.GetChildNode("path") is null) { _explicitNullValuePath = default!; _explicitNullProperties?.Remove("path"); }
             else if (parseNode.GetChildNode("path") is { } nullNodePath && nullNodePath.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Path = null;
+            if (parseNode.GetChildNode("protection_mode") is null) { _explicitNullValueProtectionMode = default!; _explicitNullProperties?.Remove("protection_mode"); }
+            else if (parseNode.GetChildNode("protection_mode") is { } nullNodeProtectionMode && nullNodeProtectionMode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProtectionMode = null;
             if (parseNode.GetChildNode("rps") is null) { _explicitNullValueRps = default!; _explicitNullProperties?.Remove("rps"); }
             else if (parseNode.GetChildNode("rps") is { } nullNodeRps && nullNodeRps.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Rps = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
@@ -113,6 +115,16 @@ namespace Soenneker.Fastly.OpenApiClient.Models
         public string Path { get => _explicitNullValuePath; set { _explicitNullValuePath = value; AdditionalData?.Remove("path"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("path"); else _explicitNullProperties?.Remove("path"); } }
         private string _explicitNullValuePath = default!;
 #endif
+        /// <summary>The protection_mode property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ProtectionMode { get => _explicitNullValueProtectionMode; set { _explicitNullValueProtectionMode = value; AdditionalData?.Remove("protection_mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("protection_mode"); else _explicitNullProperties?.Remove("protection_mode"); } }
+        private string? _explicitNullValueProtectionMode = default!;
+#nullable restore
+#else
+        public string ProtectionMode { get => _explicitNullValueProtectionMode; set { _explicitNullValueProtectionMode = value; AdditionalData?.Remove("protection_mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("protection_mode"); else _explicitNullProperties?.Remove("protection_mode"); } }
+        private string _explicitNullValueProtectionMode = default!;
+#endif
         /// <summary>The rps property</summary>
         public long? Rps { get => _explicitNullValueRps; set { _explicitNullValueRps = value; AdditionalData?.Remove("rps"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rps"); else _explicitNullProperties?.Remove("rps"); } }
         private long? _explicitNullValueRps = default!;
@@ -169,7 +181,7 @@ namespace Soenneker.Fastly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "created_at", n => { CreatedAt = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
@@ -178,6 +190,7 @@ namespace Soenneker.Fastly.OpenApiClient.Models
                 { "last_seen_at", n => { LastSeenAt = n.GetStringValue(); } },
                 { "method", n => { Method = n.GetStringValue(); } },
                 { "path", n => { Path = n.GetStringValue(); } },
+                { "protection_mode", n => { ProtectionMode = n.GetStringValue(); } },
                 { "rps", n => { Rps = n.GetLongValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
                 { "tag_ids", n => { TagIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -198,6 +211,7 @@ namespace Soenneker.Fastly.OpenApiClient.Models
             writer.WriteStringValue("last_seen_at", LastSeenAt);
             writer.WriteStringValue("method", Method);
             writer.WriteStringValue("path", Path);
+            writer.WriteStringValue("protection_mode", ProtectionMode);
             writer.WriteLongValue("rps", Rps);
             writer.WriteStringValue("status", Status);
             writer.WriteCollectionOfPrimitiveValues<string>("tag_ids", TagIds);

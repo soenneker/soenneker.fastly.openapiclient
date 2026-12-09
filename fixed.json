@@ -17930,6 +17930,2541 @@
         ]
       }
     },
+    "/api-security/v1/services/{serviceId}/schemas": {
+      "get": {
+        "tags": [
+          "API Security / API Enforcement"
+        ],
+        "summary": "List schemas",
+        "description": "List all OpenAPI specifications uploaded for a specific service. Uploading a schema and applying it are separate steps, so this list includes both applied and never-applied schemas. Optionally filter schemas by whether they have been applied.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+        "operationId": "ListSchemas",
+        "parameters": [
+          {
+            "name": "serviceId",
+            "in": "path",
+            "description": "Alphanumeric string identifying the service.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "is_applied",
+            "in": "query",
+            "description": "Filter schemas by whether their operations have ever been applied to the service. Set to true to return only applied schemas, or false to return only schemas that have been uploaded but never applied. Both are returned if omitted.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "The maximum number of results to return per page.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "The sort direction. Defaults to descending, so the most recent results appear first.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "The page number to return.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "The field to sort schemas by.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 A list of schemas for the service was successfully retrieved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListSchemas200Response"
+                },
+                "examples": {
+                  "200_A_list_of_schemas_for_the_service_was_successfully_retrieved.": {
+                    "summary": "200 A list of schemas for the service was successfully retrieved.",
+                    "value": {
+                      "meta": {
+                        "total": 2,
+                        "limit": 100,
+                        "page": 0
+                      },
+                      "data": [
+                        {
+                          "id": "sch_abc123def456",
+                          "filename": "petstore-v1.yaml",
+                          "size_bytes": 18432,
+                          "content_hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+                          "uploaded_at": "2024-06-20T19:40:49.000Z",
+                          "is_applied": true,
+                          "applied_at": "2024-06-20T19:45:00.000Z",
+                          "active_operations_count": 12
+                        },
+                        {
+                          "id": "sch_def456ghi789",
+                          "filename": "internal-api.json",
+                          "size_bytes": 4096,
+                          "content_hash": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae",
+                          "uploaded_at": "2024-06-18T11:02:13.000Z",
+                          "is_applied": false,
+                          "applied_at": null,
+                          "active_operations_count": 0
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "apikeyAuth": []
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.fastly.com"
+          }
+        ],
+        "x-postman-variants": [
+          {
+            "name": "List schemas",
+            "id": null,
+            "request": {
+              "name": "List schemas",
+              "description": "List all OpenAPI specifications uploaded for a specific service. Uploading a schema and applying it are separate steps, so this list includes both applied and never-applied schemas. Optionally filter schemas by whether they have been applied.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+              "method": "GET",
+              "url": {
+                "raw": "{{fastly_url}}/api-security/v1/services/{{service_id}}/schemas",
+                "path": [
+                  "api-security",
+                  "v1",
+                  "services",
+                  "{{service_id}}",
+                  "schemas"
+                ],
+                "host": [
+                  "{{fastly_url}}"
+                ],
+                "query": [
+                  {
+                    "key": "is_applied",
+                    "description": "Filter schemas by whether their operations have ever been applied to the service. Set to true to return only applied schemas, or false to return only schemas that have been uploaded but never applied. Both are returned if omitted."
+                  },
+                  {
+                    "key": "limit",
+                    "description": "The maximum number of results to return per page."
+                  },
+                  {
+                    "key": "order",
+                    "description": "The sort direction. Defaults to descending, so the most recent results appear first."
+                  },
+                  {
+                    "key": "page",
+                    "description": "The page number to return."
+                  },
+                  {
+                    "key": "sort",
+                    "description": "The field to sort schemas by."
+                  }
+                ]
+              },
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "api.fastly.com"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "auth": {
+                "type": "apikey",
+                "apikey": [
+                  {
+                    "key": "value",
+                    "value": "{{fastly_key}}",
+                    "type": "string"
+                  },
+                  {
+                    "key": "key",
+                    "value": "Fastly-Key",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "response": [
+              {
+                "status": "200 A list of schemas for the service was successfully retrieved.",
+                "name": "200 A list of schemas for the service was successfully retrieved.",
+                "code": 200,
+                "header": [],
+                "body": "{\u0022meta\u0022:{\u0022total\u0022:2,\u0022limit\u0022:100,\u0022page\u0022:0},\u0022data\u0022:[{\u0022id\u0022:\u0022sch_abc123def456\u0022,\u0022filename\u0022:\u0022petstore-v1.yaml\u0022,\u0022size_bytes\u0022:18432,\u0022content_hash\u0022:\u00229f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\u0022,\u0022uploaded_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022is_applied\u0022:true,\u0022applied_at\u0022:\u00222024-06-20T19:45:00.000Z\u0022,\u0022active_operations_count\u0022:12},{\u0022id\u0022:\u0022sch_def456ghi789\u0022,\u0022filename\u0022:\u0022internal-api.json\u0022,\u0022size_bytes\u0022:4096,\u0022content_hash\u0022:\u00222c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae\u0022,\u0022uploaded_at\u0022:\u00222024-06-18T11:02:13.000Z\u0022,\u0022is_applied\u0022:false,\u0022applied_at\u0022:null,\u0022active_operations_count\u0022:0}]}",
+                "originalRequest": {
+                  "name": "List schemas",
+                  "description": "List all OpenAPI specifications uploaded for a specific service. Uploading a schema and applying it are separate steps, so this list includes both applied and never-applied schemas. Optionally filter schemas by whether they have been applied.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+                  "method": "GET",
+                  "url": {
+                    "raw": "https://api.fastly.com/api-security/v1/services/3NeCFuZNP1v0iyJ2vmYQI6/schemas?is_applied=false\u0026limit=100\u0026order=desc\u0026page=0\u0026sort=uploaded_at",
+                    "path": [
+                      "api-security",
+                      "v1",
+                      "services",
+                      "3NeCFuZNP1v0iyJ2vmYQI6",
+                      "schemas?is_applied=false\u0026limit=100\u0026order=desc\u0026page=0\u0026sort=uploaded_at"
+                    ],
+                    "host": [
+                      "https://api.fastly.com"
+                    ],
+                    "query": [
+                      {
+                        "key": "is_applied",
+                        "description": "Filter schemas by whether their operations have ever been applied to the service. Set to true to return only applied schemas, or false to return only schemas that have been uploaded but never applied. Both are returned if omitted."
+                      },
+                      {
+                        "key": "limit",
+                        "description": "The maximum number of results to return per page."
+                      },
+                      {
+                        "key": "order",
+                        "description": "The sort direction. Defaults to descending, so the most recent results appear first."
+                      },
+                      {
+                        "key": "page",
+                        "description": "The page number to return."
+                      },
+                      {
+                        "key": "sort",
+                        "description": "The field to sort schemas by."
+                      }
+                    ]
+                  },
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "api.fastly.com"
+                    },
+                    {
+                      "key": "Accept",
+                      "value": "application/json"
+                    }
+                  ],
+                  "auth": {
+                    "type": "apikey",
+                    "apikey": [
+                      {
+                        "key": "value",
+                        "value": "{{fastly_key}}",
+                        "type": "string"
+                      },
+                      {
+                        "key": "key",
+                        "value": "Fastly-Key",
+                        "type": "string"
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "folders": [
+              "API Security",
+              "API Enforcement"
+            ],
+            "effectiveAuth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "value",
+                  "value": "{{fastly_key}}",
+                  "type": "string"
+                },
+                {
+                  "key": "key",
+                  "value": "Fastly-Key",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "API Security / API Enforcement"
+        ],
+        "summary": "Upload schema",
+        "description": "Upload an OpenAPI specification for a specific service. The file is parsed and stored as a schema, and the response reports the operations and tags the file declares, along with how many of each already exist for the service. No operations or tags are created by this request. To add the schema\u0027s operations to the service and choose their initial protection mode, use the apply schema endpoint.\nThe specification must be OpenAPI 3.0.x and must declare at least one servers entry, because operation domains are derived from that list. Both YAML and JSON are accepted, and the format is detected from the file\u0027s contents rather than its filename.\nSend the file as the raw request body, using application/octet-stream as the recommended Content-Type, and provide the original filename in the filename query parameter. A missing or other Content-Type is also accepted, except for the form types listed below. The body is the file\u0027s bytes and nothing else, with no envelope, form encoding, or base64 wrapping.\nPOST /api-security/v1/services/{service_id}/schemas?filename=petstore-v1.yaml\nContent-Type: application/octet-stream\n\nTwo response fields feed the apply that follows. Use id as the schema_id path parameter on the schema\u0027s other endpoints, and send content_hash back as expected_content_hash when applying, so that the apply only commits the specification described by this response.\nUploads are matched by content, not by filename. If the file\u0027s contents are identical to a schema already stored for the service, that schema is returned with its original id and filename and its current application state, and no new schema is created. Filenames do not need to be unique: a file with different contents always creates a new schema with a new id, even if its filename matches an existing one. Uploading a new version does not replace the old schema, which stays applied to its operations until you apply the new one or delete the old one.\nA request is rejected with a 400 if the file exceeds the 16 MiB upload limit, if it is sent as a form (multipart/form-data or application/x-www-form-urlencoded) rather than raw bytes, or if the filename parameter is missing or unusable. A file that arrives intact but is not a usable OpenAPI 3.0.x specification is rejected with a 422.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+        "operationId": "UploadSchema",
+        "parameters": [
+          {
+            "name": "serviceId",
+            "in": "path",
+            "description": "Alphanumeric string identifying the service.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filename",
+            "in": "query",
+            "description": "The original filename of the specification being uploaded. The raw request body carries no filename of its own, so this parameter is where the schema\u0027s filename comes from. Surrounding whitespace is trimmed; the result must be non-empty, at most 255 bytes, and free of control characters. A request without a usable filename is rejected. Percent-encode the value; a literal \u002B must be sent as %2B, or it arrives as a space.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "201 The schema was successfully uploaded and parsed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadSchema201Response"
+                },
+                "examples": {
+                  "201_The_schema_was_successfully_uploaded_and_parsed.": {
+                    "summary": "201 The schema was successfully uploaded and parsed.",
+                    "value": {
+                      "id": "sch_abc123def456",
+                      "filename": "petstore-v1.yaml",
+                      "size_bytes": 18432,
+                      "content_hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+                      "uploaded_at": "2024-06-20T19:40:49.000Z",
+                      "is_applied": false,
+                      "applied_at": null,
+                      "active_operations_count": 0,
+                      "operations": {
+                        "new_count": 12,
+                        "existing_count": 3
+                      },
+                      "tags": {
+                        "new_count": 4,
+                        "existing_count": 2
+                      },
+                      "warnings": [
+                        {
+                          "code": "MISSING_RESPONSES",
+                          "path": "/v1/legacy",
+                          "detail": "Operation GET /v1/legacy declares no responses."
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "201 The schema was successfully uploaded and parsed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadSchema201Response"
+                },
+                "examples": {
+                  "201_The_schema_was_successfully_uploaded_and_parsed.": {
+                    "summary": "201 The schema was successfully uploaded and parsed.",
+                    "value": {
+                      "id": "sch_abc123def456",
+                      "filename": "petstore-v1.yaml",
+                      "size_bytes": 18432,
+                      "content_hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+                      "uploaded_at": "2024-06-20T19:40:49.000Z",
+                      "is_applied": false,
+                      "applied_at": null,
+                      "active_operations_count": 0,
+                      "operations": {
+                        "new_count": 12,
+                        "existing_count": 3
+                      },
+                      "tags": {
+                        "new_count": 4,
+                        "existing_count": 2
+                      },
+                      "warnings": [
+                        {
+                          "code": "MISSING_RESPONSES",
+                          "path": "/v1/legacy",
+                          "detail": "Operation GET /v1/legacy declares no responses."
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "security": [
+          {
+            "apikeyAuth": []
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.fastly.com"
+          }
+        ],
+        "x-postman-variants": [
+          {
+            "name": "Upload schema",
+            "id": null,
+            "request": {
+              "name": "Upload schema",
+              "description": "Upload an OpenAPI specification for a specific service. The file is parsed and stored as a schema, and the response reports the operations and tags the file declares, along with how many of each already exist for the service. No operations or tags are created by this request. To add the schema\u0027s operations to the service and choose their initial protection mode, use the apply schema endpoint.\nThe specification must be OpenAPI 3.0.x and must declare at least one servers entry, because operation domains are derived from that list. Both YAML and JSON are accepted, and the format is detected from the file\u0027s contents rather than its filename.\nSend the file as the raw request body, using application/octet-stream as the recommended Content-Type, and provide the original filename in the filename query parameter. A missing or other Content-Type is also accepted, except for the form types listed below. The body is the file\u0027s bytes and nothing else, with no envelope, form encoding, or base64 wrapping.\nPOST /api-security/v1/services/{service_id}/schemas?filename=petstore-v1.yaml\nContent-Type: application/octet-stream\n\nTwo response fields feed the apply that follows. Use id as the schema_id path parameter on the schema\u0027s other endpoints, and send content_hash back as expected_content_hash when applying, so that the apply only commits the specification described by this response.\nUploads are matched by content, not by filename. If the file\u0027s contents are identical to a schema already stored for the service, that schema is returned with its original id and filename and its current application state, and no new schema is created. Filenames do not need to be unique: a file with different contents always creates a new schema with a new id, even if its filename matches an existing one. Uploading a new version does not replace the old schema, which stays applied to its operations until you apply the new one or delete the old one.\nA request is rejected with a 400 if the file exceeds the 16 MiB upload limit, if it is sent as a form (multipart/form-data or application/x-www-form-urlencoded) rather than raw bytes, or if the filename parameter is missing or unusable. A file that arrives intact but is not a usable OpenAPI 3.0.x specification is rejected with a 422.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+              "method": "POST",
+              "url": {
+                "raw": "{{fastly_url}}/api-security/v1/services/{{service_id}}/schemas",
+                "path": [
+                  "api-security",
+                  "v1",
+                  "services",
+                  "{{service_id}}",
+                  "schemas"
+                ],
+                "host": [
+                  "{{fastly_url}}"
+                ],
+                "query": [
+                  {
+                    "key": "filename",
+                    "description": "The original filename of the specification being uploaded. The raw request body carries no filename of its own, so this parameter is where the schema\u0027s filename comes from. Surrounding whitespace is trimmed; the result must be non-empty, at most 255 bytes, and free of control characters. A request without a usable filename is rejected. Percent-encode the value; a literal \u002B must be sent as %2B, or it arrives as a space."
+                  }
+                ]
+              },
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "api.fastly.com"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "auth": {
+                "type": "apikey",
+                "apikey": [
+                  {
+                    "key": "value",
+                    "value": "{{fastly_key}}",
+                    "type": "string"
+                  },
+                  {
+                    "key": "key",
+                    "value": "Fastly-Key",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "response": [
+              {
+                "status": "201 The schema was successfully uploaded and parsed.",
+                "name": "201 The schema was successfully uploaded and parsed.",
+                "code": 201,
+                "header": [],
+                "body": "{\u0022id\u0022:\u0022sch_abc123def456\u0022,\u0022filename\u0022:\u0022petstore-v1.yaml\u0022,\u0022size_bytes\u0022:18432,\u0022content_hash\u0022:\u00229f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\u0022,\u0022uploaded_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022is_applied\u0022:false,\u0022applied_at\u0022:null,\u0022active_operations_count\u0022:0,\u0022operations\u0022:{\u0022new_count\u0022:12,\u0022existing_count\u0022:3},\u0022tags\u0022:{\u0022new_count\u0022:4,\u0022existing_count\u0022:2},\u0022warnings\u0022:[{\u0022code\u0022:\u0022MISSING_RESPONSES\u0022,\u0022path\u0022:\u0022/v1/legacy\u0022,\u0022detail\u0022:\u0022Operation GET /v1/legacy declares no responses.\u0022}]}",
+                "originalRequest": {
+                  "name": "Upload schema",
+                  "description": "Upload an OpenAPI specification for a specific service. The file is parsed and stored as a schema, and the response reports the operations and tags the file declares, along with how many of each already exist for the service. No operations or tags are created by this request. To add the schema\u0027s operations to the service and choose their initial protection mode, use the apply schema endpoint.\nThe specification must be OpenAPI 3.0.x and must declare at least one servers entry, because operation domains are derived from that list. Both YAML and JSON are accepted, and the format is detected from the file\u0027s contents rather than its filename.\nSend the file as the raw request body, using application/octet-stream as the recommended Content-Type, and provide the original filename in the filename query parameter. A missing or other Content-Type is also accepted, except for the form types listed below. The body is the file\u0027s bytes and nothing else, with no envelope, form encoding, or base64 wrapping.\nPOST /api-security/v1/services/{service_id}/schemas?filename=petstore-v1.yaml\nContent-Type: application/octet-stream\n\nTwo response fields feed the apply that follows. Use id as the schema_id path parameter on the schema\u0027s other endpoints, and send content_hash back as expected_content_hash when applying, so that the apply only commits the specification described by this response.\nUploads are matched by content, not by filename. If the file\u0027s contents are identical to a schema already stored for the service, that schema is returned with its original id and filename and its current application state, and no new schema is created. Filenames do not need to be unique: a file with different contents always creates a new schema with a new id, even if its filename matches an existing one. Uploading a new version does not replace the old schema, which stays applied to its operations until you apply the new one or delete the old one.\nA request is rejected with a 400 if the file exceeds the 16 MiB upload limit, if it is sent as a form (multipart/form-data or application/x-www-form-urlencoded) rather than raw bytes, or if the filename parameter is missing or unusable. A file that arrives intact but is not a usable OpenAPI 3.0.x specification is rejected with a 422.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+                  "method": "POST",
+                  "url": {
+                    "raw": "https://api.fastly.com/api-security/v1/services/3NeCFuZNP1v0iyJ2vmYQI6/schemas?filename=petstore-v1.yaml",
+                    "path": [
+                      "api-security",
+                      "v1",
+                      "services",
+                      "3NeCFuZNP1v0iyJ2vmYQI6",
+                      "schemas?filename=petstore-v1.yaml"
+                    ],
+                    "host": [
+                      "https://api.fastly.com"
+                    ],
+                    "query": [
+                      {
+                        "key": "filename",
+                        "description": "The original filename of the specification being uploaded. The raw request body carries no filename of its own, so this parameter is where the schema\u0027s filename comes from. Surrounding whitespace is trimmed; the result must be non-empty, at most 255 bytes, and free of control characters. A request without a usable filename is rejected. Percent-encode the value; a literal \u002B must be sent as %2B, or it arrives as a space."
+                      }
+                    ]
+                  },
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "api.fastly.com"
+                    },
+                    {
+                      "key": "Accept",
+                      "value": "application/json"
+                    }
+                  ],
+                  "auth": {
+                    "type": "apikey",
+                    "apikey": [
+                      {
+                        "key": "value",
+                        "value": "{{fastly_key}}",
+                        "type": "string"
+                      },
+                      {
+                        "key": "key",
+                        "value": "Fastly-Key",
+                        "type": "string"
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "folders": [
+              "API Security",
+              "API Enforcement"
+            ],
+            "effectiveAuth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "value",
+                  "value": "{{fastly_key}}",
+                  "type": "string"
+                },
+                {
+                  "key": "key",
+                  "value": "Fastly-Key",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api-security/v1/services/{serviceId}/schemas/{schemaId}": {
+      "get": {
+        "tags": [
+          "API Security / API Enforcement"
+        ],
+        "summary": "Retrieve schema",
+        "description": "Get the stored metadata for a specific schema, including its filename, file size, upload timestamp, whether its operations have been applied to the service and when, and how many operations currently use it as their validation source. To retrieve the original uploaded file, use the download schema file endpoint.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+        "operationId": "RetrieveSchema",
+        "parameters": [
+          {
+            "name": "serviceId",
+            "in": "path",
+            "description": "Alphanumeric string identifying the service.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "schemaId",
+            "in": "path",
+            "description": "The unique identifier of the schema.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 The schema was successfully retrieved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetrieveSchema200Response"
+                },
+                "examples": {
+                  "200_The_schema_was_successfully_retrieved.": {
+                    "summary": "200 The schema was successfully retrieved.",
+                    "value": {
+                      "id": "sch_abc123def456",
+                      "filename": "petstore-v1.yaml",
+                      "size_bytes": 18432,
+                      "content_hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+                      "uploaded_at": "2024-06-20T19:40:49.000Z",
+                      "is_applied": true,
+                      "applied_at": "2024-06-20T19:45:00.000Z",
+                      "active_operations_count": 12
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "apikeyAuth": []
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.fastly.com"
+          }
+        ],
+        "x-postman-variants": [
+          {
+            "name": "Retrieve schema",
+            "id": null,
+            "request": {
+              "name": "Retrieve schema",
+              "description": "Get the stored metadata for a specific schema, including its filename, file size, upload timestamp, whether its operations have been applied to the service and when, and how many operations currently use it as their validation source. To retrieve the original uploaded file, use the download schema file endpoint.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+              "method": "GET",
+              "url": {
+                "raw": "{{fastly_url}}/api-security/v1/services/{{service_id}}/schemas/{{schema_id}}",
+                "path": [
+                  "api-security",
+                  "v1",
+                  "services",
+                  "{{service_id}}",
+                  "schemas",
+                  "{{schema_id}}"
+                ],
+                "host": [
+                  "{{fastly_url}}"
+                ],
+                "query": []
+              },
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "api.fastly.com"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "auth": {
+                "type": "apikey",
+                "apikey": [
+                  {
+                    "key": "value",
+                    "value": "{{fastly_key}}",
+                    "type": "string"
+                  },
+                  {
+                    "key": "key",
+                    "value": "Fastly-Key",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "response": [
+              {
+                "status": "200 The schema was successfully retrieved.",
+                "name": "200 The schema was successfully retrieved.",
+                "code": 200,
+                "header": [],
+                "body": "{\u0022id\u0022:\u0022sch_abc123def456\u0022,\u0022filename\u0022:\u0022petstore-v1.yaml\u0022,\u0022size_bytes\u0022:18432,\u0022content_hash\u0022:\u00229f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\u0022,\u0022uploaded_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022is_applied\u0022:true,\u0022applied_at\u0022:\u00222024-06-20T19:45:00.000Z\u0022,\u0022active_operations_count\u0022:12}",
+                "originalRequest": {
+                  "name": "Retrieve schema",
+                  "description": "Get the stored metadata for a specific schema, including its filename, file size, upload timestamp, whether its operations have been applied to the service and when, and how many operations currently use it as their validation source. To retrieve the original uploaded file, use the download schema file endpoint.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+                  "method": "GET",
+                  "url": {
+                    "raw": "https://api.fastly.com/api-security/v1/services/3NeCFuZNP1v0iyJ2vmYQI6/schemas/sch_abc123def456",
+                    "path": [
+                      "api-security",
+                      "v1",
+                      "services",
+                      "3NeCFuZNP1v0iyJ2vmYQI6",
+                      "schemas",
+                      "sch_abc123def456"
+                    ],
+                    "host": [
+                      "https://api.fastly.com"
+                    ],
+                    "query": []
+                  },
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "api.fastly.com"
+                    },
+                    {
+                      "key": "Accept",
+                      "value": "application/json"
+                    }
+                  ],
+                  "auth": {
+                    "type": "apikey",
+                    "apikey": [
+                      {
+                        "key": "value",
+                        "value": "{{fastly_key}}",
+                        "type": "string"
+                      },
+                      {
+                        "key": "key",
+                        "value": "Fastly-Key",
+                        "type": "string"
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "folders": [
+              "API Security",
+              "API Enforcement"
+            ],
+            "effectiveAuth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "value",
+                  "value": "{{fastly_key}}",
+                  "type": "string"
+                },
+                {
+                  "key": "key",
+                  "value": "Fastly-Key",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "API Security / API Enforcement"
+        ],
+        "summary": "Delete schema",
+        "description": "Delete an existing schema. Operations are not deleted: any operation that used this schema as its validation source has that reference cleared and is no longer validated until another schema is applied to it. Read active_operations_count before deleting to know how many operations will lose their validation source.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+        "operationId": "DeleteSchema",
+        "parameters": [
+          {
+            "name": "serviceId",
+            "in": "path",
+            "description": "Alphanumeric string identifying the service.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "schemaId",
+            "in": "path",
+            "description": "The unique identifier of the schema.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "204 The schema was successfully deleted."
+          }
+        },
+        "security": [
+          {
+            "apikeyAuth": []
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.fastly.com"
+          }
+        ],
+        "x-postman-variants": [
+          {
+            "name": "Delete schema",
+            "id": null,
+            "request": {
+              "name": "Delete schema",
+              "description": "Delete an existing schema. Operations are not deleted: any operation that used this schema as its validation source has that reference cleared and is no longer validated until another schema is applied to it. Read active_operations_count before deleting to know how many operations will lose their validation source.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+              "method": "DELETE",
+              "url": {
+                "raw": "{{fastly_url}}/api-security/v1/services/{{service_id}}/schemas/{{schema_id}}",
+                "path": [
+                  "api-security",
+                  "v1",
+                  "services",
+                  "{{service_id}}",
+                  "schemas",
+                  "{{schema_id}}"
+                ],
+                "host": [
+                  "{{fastly_url}}"
+                ],
+                "query": []
+              },
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "api.fastly.com"
+                }
+              ],
+              "auth": {
+                "type": "apikey",
+                "apikey": [
+                  {
+                    "key": "value",
+                    "value": "{{fastly_key}}",
+                    "type": "string"
+                  },
+                  {
+                    "key": "key",
+                    "value": "Fastly-Key",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "response": [
+              {
+                "status": "204 The schema was successfully deleted.",
+                "name": "204 The schema was successfully deleted.",
+                "code": 204,
+                "header": [],
+                "originalRequest": {
+                  "name": "Delete schema",
+                  "description": "Delete an existing schema. Operations are not deleted: any operation that used this schema as its validation source has that reference cleared and is no longer validated until another schema is applied to it. Read active_operations_count before deleting to know how many operations will lose their validation source.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+                  "method": "DELETE",
+                  "url": {
+                    "raw": "https://api.fastly.com/api-security/v1/services/3NeCFuZNP1v0iyJ2vmYQI6/schemas/sch_abc123def456",
+                    "path": [
+                      "api-security",
+                      "v1",
+                      "services",
+                      "3NeCFuZNP1v0iyJ2vmYQI6",
+                      "schemas",
+                      "sch_abc123def456"
+                    ],
+                    "host": [
+                      "https://api.fastly.com"
+                    ],
+                    "query": []
+                  },
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "api.fastly.com"
+                    }
+                  ],
+                  "auth": {
+                    "type": "apikey",
+                    "apikey": [
+                      {
+                        "key": "value",
+                        "value": "{{fastly_key}}",
+                        "type": "string"
+                      },
+                      {
+                        "key": "key",
+                        "value": "Fastly-Key",
+                        "type": "string"
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "folders": [
+              "API Security",
+              "API Enforcement"
+            ],
+            "effectiveAuth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "value",
+                  "value": "{{fastly_key}}",
+                  "type": "string"
+                },
+                {
+                  "key": "key",
+                  "value": "Fastly-Key",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api-security/v1/services/{serviceId}/schemas/{schemaId}/apply": {
+      "post": {
+        "tags": [
+          "API Security / API Enforcement"
+        ],
+        "summary": "Apply schema",
+        "description": "Add every operation a schema declares to the service\u0027s operations in a single request, and set the schema as their validation source. This is the commit step of the upload flow: uploading a schema parses and stores the file without creating operations, and this endpoint creates them.\nThe apply covers the whole schema. There is no way to name a subset of its operations, so preview them with the list operations parsed from a schema endpoint before applying. Applying is idempotent with respect to existing operations: an operation the schema declares that already exists is left in place rather than duplicated.\nprotection_mode applies only to the operations this request introduces, which are new and existing operations receiving a validation source for the first time. An operation that already has a validation source keeps the protection mode it has, so applying a schema never overwrites a mode set with the update operation endpoint.\nApplying a schema sets every operation it declares to SAVED, including operations that are currently IGNORED. An IGNORED operation that already has a validation source keeps its stored protection mode under the rule above, so if that mode is logging or blocking, enforcement resumes as soon as the schema is applied, even when this request sets protection_mode to off.\nA schema can be applied only once. Applying a schema that has already been applied returns a 200 with zero counts and changes nothing: applied_at is not updated, and operations that another schema has since taken over keep that schema as their validation source. To return operations to a previously applied schema, delete it and upload the file again, which creates a new schema with a new id, then apply that schema. Deleting a schema clears the validation source of any operation still using it, so check active_operations_count before deleting.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+        "operationId": "ApplySchema",
+        "parameters": [
+          {
+            "name": "serviceId",
+            "in": "path",
+            "description": "Alphanumeric string identifying the service.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "schemaId",
+            "in": "path",
+            "description": "The unique identifier of the schema.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplySchemaRequest"
+              },
+              "examples": {
+                "example1": {
+                  "value": {
+                    "protection_mode": "logging",
+                    "expected_content_hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "200 The schema\u0027s operations were successfully applied to the service.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplySchema200Response"
+                },
+                "examples": {
+                  "200_The_schema_s_operations_were_successfully_applied_to_the_service.": {
+                    "summary": "200 The schema\u0027s operations were successfully applied to the service.",
+                    "value": {
+                      "schema": {
+                        "id": "sch_abc123def456",
+                        "filename": "petstore-v1.yaml",
+                        "size_bytes": 18432,
+                        "content_hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+                        "uploaded_at": "2024-06-20T19:40:49.000Z",
+                        "is_applied": true,
+                        "applied_at": "2024-06-20T19:45:00.000Z",
+                        "active_operations_count": 50
+                      },
+                      "counts": {
+                        "total": 50,
+                        "created": 42,
+                        "updated": 8
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "apikeyAuth": []
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.fastly.com"
+          }
+        ],
+        "x-postman-variants": [
+          {
+            "name": "Apply schema",
+            "id": null,
+            "request": {
+              "name": "Apply schema",
+              "description": "Add every operation a schema declares to the service\u0027s operations in a single request, and set the schema as their validation source. This is the commit step of the upload flow: uploading a schema parses and stores the file without creating operations, and this endpoint creates them.\nThe apply covers the whole schema. There is no way to name a subset of its operations, so preview them with the list operations parsed from a schema endpoint before applying. Applying is idempotent with respect to existing operations: an operation the schema declares that already exists is left in place rather than duplicated.\nprotection_mode applies only to the operations this request introduces, which are new and existing operations receiving a validation source for the first time. An operation that already has a validation source keeps the protection mode it has, so applying a schema never overwrites a mode set with the update operation endpoint.\nApplying a schema sets every operation it declares to SAVED, including operations that are currently IGNORED. An IGNORED operation that already has a validation source keeps its stored protection mode under the rule above, so if that mode is logging or blocking, enforcement resumes as soon as the schema is applied, even when this request sets protection_mode to off.\nA schema can be applied only once. Applying a schema that has already been applied returns a 200 with zero counts and changes nothing: applied_at is not updated, and operations that another schema has since taken over keep that schema as their validation source. To return operations to a previously applied schema, delete it and upload the file again, which creates a new schema with a new id, then apply that schema. Deleting a schema clears the validation source of any operation still using it, so check active_operations_count before deleting.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+              "method": "POST",
+              "url": {
+                "raw": "{{fastly_url}}/api-security/v1/services/{{service_id}}/schemas/{{schema_id}}/apply",
+                "path": [
+                  "api-security",
+                  "v1",
+                  "services",
+                  "{{service_id}}",
+                  "schemas",
+                  "{{schema_id}}",
+                  "apply"
+                ],
+                "host": [
+                  "{{fastly_url}}"
+                ],
+                "query": []
+              },
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "api.fastly.com"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "auth": {
+                "type": "apikey",
+                "apikey": [
+                  {
+                    "key": "value",
+                    "value": "{{fastly_key}}",
+                    "type": "string"
+                  },
+                  {
+                    "key": "key",
+                    "value": "Fastly-Key",
+                    "type": "string"
+                  }
+                ]
+              },
+              "body": {
+                "mode": "raw",
+                "raw": "{\u0022protection_mode\u0022:\u0022logging\u0022,\u0022expected_content_hash\u0022:\u00229f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\u0022}"
+              }
+            },
+            "response": [
+              {
+                "status": "200 The schema\u0027s operations were successfully applied to the service.",
+                "name": "200 The schema\u0027s operations were successfully applied to the service.",
+                "code": 200,
+                "header": [],
+                "body": "{\u0022schema\u0022:{\u0022id\u0022:\u0022sch_abc123def456\u0022,\u0022filename\u0022:\u0022petstore-v1.yaml\u0022,\u0022size_bytes\u0022:18432,\u0022content_hash\u0022:\u00229f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\u0022,\u0022uploaded_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022is_applied\u0022:true,\u0022applied_at\u0022:\u00222024-06-20T19:45:00.000Z\u0022,\u0022active_operations_count\u0022:50},\u0022counts\u0022:{\u0022total\u0022:50,\u0022created\u0022:42,\u0022updated\u0022:8}}",
+                "originalRequest": {
+                  "name": "Apply schema",
+                  "description": "Add every operation a schema declares to the service\u0027s operations in a single request, and set the schema as their validation source. This is the commit step of the upload flow: uploading a schema parses and stores the file without creating operations, and this endpoint creates them.\nThe apply covers the whole schema. There is no way to name a subset of its operations, so preview them with the list operations parsed from a schema endpoint before applying. Applying is idempotent with respect to existing operations: an operation the schema declares that already exists is left in place rather than duplicated.\nprotection_mode applies only to the operations this request introduces, which are new and existing operations receiving a validation source for the first time. An operation that already has a validation source keeps the protection mode it has, so applying a schema never overwrites a mode set with the update operation endpoint.\nApplying a schema sets every operation it declares to SAVED, including operations that are currently IGNORED. An IGNORED operation that already has a validation source keeps its stored protection mode under the rule above, so if that mode is logging or blocking, enforcement resumes as soon as the schema is applied, even when this request sets protection_mode to off.\nA schema can be applied only once. Applying a schema that has already been applied returns a 200 with zero counts and changes nothing: applied_at is not updated, and operations that another schema has since taken over keep that schema as their validation source. To return operations to a previously applied schema, delete it and upload the file again, which creates a new schema with a new id, then apply that schema. Deleting a schema clears the validation source of any operation still using it, so check active_operations_count before deleting.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+                  "method": "POST",
+                  "url": {
+                    "raw": "https://api.fastly.com/api-security/v1/services/3NeCFuZNP1v0iyJ2vmYQI6/schemas/sch_abc123def456/apply",
+                    "path": [
+                      "api-security",
+                      "v1",
+                      "services",
+                      "3NeCFuZNP1v0iyJ2vmYQI6",
+                      "schemas",
+                      "sch_abc123def456",
+                      "apply"
+                    ],
+                    "host": [
+                      "https://api.fastly.com"
+                    ],
+                    "query": []
+                  },
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "api.fastly.com"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Accept",
+                      "value": "application/json"
+                    }
+                  ],
+                  "auth": {
+                    "type": "apikey",
+                    "apikey": [
+                      {
+                        "key": "value",
+                        "value": "{{fastly_key}}",
+                        "type": "string"
+                      },
+                      {
+                        "key": "key",
+                        "value": "Fastly-Key",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\u0022protection_mode\u0022:\u0022logging\u0022,\u0022expected_content_hash\u0022:\u00229f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\u0022}"
+                  }
+                }
+              }
+            ],
+            "folders": [
+              "API Security",
+              "API Enforcement"
+            ],
+            "effectiveAuth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "value",
+                  "value": "{{fastly_key}}",
+                  "type": "string"
+                },
+                {
+                  "key": "key",
+                  "value": "Fastly-Key",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api-security/v1/services/{serviceId}/schemas/{schemaId}/download": {
+      "get": {
+        "tags": [
+          "API Security / API Enforcement"
+        ],
+        "summary": "Download schema file",
+        "description": "Download the original OpenAPI specification file uploaded for a specific schema, byte for byte. The stored bytes are served unchanged whether the file was uploaded as YAML or JSON, and the response carries the original filename in a Content-Disposition header so that clients save the file under the same name.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+        "operationId": "DownloadSchemaFile",
+        "parameters": [
+          {
+            "name": "serviceId",
+            "in": "path",
+            "description": "Alphanumeric string identifying the service.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "schemaId",
+            "in": "path",
+            "description": "The unique identifier of the schema.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "No response examples were saved in the Postman collection; status codes and response schemas are unknown."
+          }
+        },
+        "security": [
+          {
+            "apikeyAuth": []
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.fastly.com"
+          }
+        ],
+        "x-postman-warnings": [
+          "No saved responses: status codes and response schemas cannot be inferred."
+        ],
+        "x-postman-variants": [
+          {
+            "name": "Download schema file",
+            "id": null,
+            "request": {
+              "name": "Download schema file",
+              "description": "Download the original OpenAPI specification file uploaded for a specific schema, byte for byte. The stored bytes are served unchanged whether the file was uploaded as YAML or JSON, and the response carries the original filename in a Content-Disposition header so that clients save the file under the same name.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+              "method": "GET",
+              "url": {
+                "raw": "{{fastly_url}}/api-security/v1/services/{{service_id}}/schemas/{{schema_id}}/download",
+                "path": [
+                  "api-security",
+                  "v1",
+                  "services",
+                  "{{service_id}}",
+                  "schemas",
+                  "{{schema_id}}",
+                  "download"
+                ],
+                "host": [
+                  "{{fastly_url}}"
+                ],
+                "query": []
+              },
+              "header": [],
+              "auth": {
+                "type": "apikey",
+                "apikey": [
+                  {
+                    "key": "value",
+                    "value": "{{fastly_key}}",
+                    "type": "string"
+                  },
+                  {
+                    "key": "key",
+                    "value": "Fastly-Key",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "response": null,
+            "folders": [
+              "API Security",
+              "API Enforcement"
+            ],
+            "effectiveAuth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "value",
+                  "value": "{{fastly_key}}",
+                  "type": "string"
+                },
+                {
+                  "key": "key",
+                  "value": "Fastly-Key",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api-security/v1/services/{serviceId}/schemas/{schemaId}/operations": {
+      "get": {
+        "tags": [
+          "API Security / API Enforcement"
+        ],
+        "summary": "List operations parsed from a schema",
+        "description": "List all operations parsed from a specific schema, cross-referenced against the operations that already exist for the service. Each item reports the operation\u0027s method, domain, and path in the normalized form used to match operations, and whether an operation matching it already exists. Tags come from the matching inventory operation and are omitted when it has no tags or no matching inventory operation exists.\nThis is the only endpoint that reports per-operation traffic and validation counts, because a count of invalid requests needs a validation source to count against. Request include=inventoried_operation to return the protection mode, request counts, and last seen timestamp for each operation that already exists.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+        "operationId": "ListOperationsParsedFromASchema",
+        "parameters": [
+          {
+            "name": "serviceId",
+            "in": "path",
+            "description": "Alphanumeric string identifying the service.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "schemaId",
+            "in": "path",
+            "description": "The unique identifier of the schema.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "description": "Filter operations by fully qualified domain name (exact match).",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Embed related records in each item. Set to inventoried_operation to include the matching operation\u0027s protection mode and traffic counts. Only inventoried_operation_id is returned if omitted.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "inventoried",
+            "in": "query",
+            "description": "Filter results by whether a matching record already exists for the service. Set to true to return only records that already exist, or false to return only records that do not yet exist. All records parsed from the schema are returned if omitted.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "The maximum number of results to return per page.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "method",
+            "in": "query",
+            "description": "Filter operations by HTTP method.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "The sort direction. Defaults to descending, so the most recent results appear first.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "The page number to return.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "The field to sort operations by.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "tag_name",
+            "in": "query",
+            "description": "Filter operations by tag name. Names are matched against the tags on the service\u0027s matching inventory operation; operations not yet in the inventory never match.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 The operations parsed from the schema were successfully retrieved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListOperationsParsedFromASchema200Response"
+                },
+                "examples": {
+                  "200_The_operations_parsed_from_the_schema_were_successfully_retrieved.": {
+                    "summary": "200 The operations parsed from the schema were successfully retrieved.",
+                    "value": {
+                      "meta": {
+                        "total": 2,
+                        "limit": 100,
+                        "page": 0
+                      },
+                      "data": [
+                        {
+                          "method": "GET",
+                          "domain": "www.example.com",
+                          "path": "/api/v1/users/{cardinality}",
+                          "tags": [
+                            "users",
+                            "internal"
+                          ],
+                          "inventoried": true,
+                          "inventoried_operation_id": "op_abc123def456",
+                          "current_schema_id": "sch_abc123def456",
+                          "inventoried_operation": {
+                            "protection_mode": "blocking",
+                            "total_requests": 12450,
+                            "invalid_requests": 27,
+                            "last_seen_at": "2024-06-20T19:40:49.000Z"
+                          }
+                        },
+                        {
+                          "method": "POST",
+                          "domain": "www.example.com",
+                          "path": "/api/v1/users",
+                          "inventoried": false,
+                          "current_schema_id": null
+                        }
+                      ],
+                      "inventoried_count": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "apikeyAuth": []
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.fastly.com"
+          }
+        ],
+        "x-postman-variants": [
+          {
+            "name": "List operations parsed from a schema",
+            "id": null,
+            "request": {
+              "name": "List operations parsed from a schema",
+              "description": "List all operations parsed from a specific schema, cross-referenced against the operations that already exist for the service. Each item reports the operation\u0027s method, domain, and path in the normalized form used to match operations, and whether an operation matching it already exists. Tags come from the matching inventory operation and are omitted when it has no tags or no matching inventory operation exists.\nThis is the only endpoint that reports per-operation traffic and validation counts, because a count of invalid requests needs a validation source to count against. Request include=inventoried_operation to return the protection mode, request counts, and last seen timestamp for each operation that already exists.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+              "method": "GET",
+              "url": {
+                "raw": "{{fastly_url}}/api-security/v1/services/{{service_id}}/schemas/{{schema_id}}/operations",
+                "path": [
+                  "api-security",
+                  "v1",
+                  "services",
+                  "{{service_id}}",
+                  "schemas",
+                  "{{schema_id}}",
+                  "operations"
+                ],
+                "host": [
+                  "{{fastly_url}}"
+                ],
+                "query": [
+                  {
+                    "key": "domain",
+                    "description": "Filter operations by fully qualified domain name (exact match)."
+                  },
+                  {
+                    "key": "include",
+                    "description": "Embed related records in each item. Set to inventoried_operation to include the matching operation\u0027s protection mode and traffic counts. Only inventoried_operation_id is returned if omitted."
+                  },
+                  {
+                    "key": "inventoried",
+                    "description": "Filter results by whether a matching record already exists for the service. Set to true to return only records that already exist, or false to return only records that do not yet exist. All records parsed from the schema are returned if omitted."
+                  },
+                  {
+                    "key": "limit",
+                    "description": "The maximum number of results to return per page."
+                  },
+                  {
+                    "key": "method",
+                    "description": "Filter operations by HTTP method."
+                  },
+                  {
+                    "key": "order",
+                    "description": "The sort direction. Defaults to descending, so the most recent results appear first."
+                  },
+                  {
+                    "key": "page",
+                    "description": "The page number to return."
+                  },
+                  {
+                    "key": "sort",
+                    "description": "The field to sort operations by."
+                  },
+                  {
+                    "key": "tag_name",
+                    "description": "Filter operations by tag name. Names are matched against the tags on the service\u0027s matching inventory operation; operations not yet in the inventory never match."
+                  }
+                ]
+              },
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "api.fastly.com"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "auth": {
+                "type": "apikey",
+                "apikey": [
+                  {
+                    "key": "value",
+                    "value": "{{fastly_key}}",
+                    "type": "string"
+                  },
+                  {
+                    "key": "key",
+                    "value": "Fastly-Key",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "response": [
+              {
+                "status": "200 The operations parsed from the schema were successfully retrieved.",
+                "name": "200 The operations parsed from the schema were successfully retrieved.",
+                "code": 200,
+                "header": [],
+                "body": "{\u0022meta\u0022:{\u0022total\u0022:2,\u0022limit\u0022:100,\u0022page\u0022:0},\u0022data\u0022:[{\u0022method\u0022:\u0022GET\u0022,\u0022domain\u0022:\u0022www.example.com\u0022,\u0022path\u0022:\u0022/api/v1/users/{cardinality}\u0022,\u0022tags\u0022:[\u0022users\u0022,\u0022internal\u0022],\u0022inventoried\u0022:true,\u0022inventoried_operation_id\u0022:\u0022op_abc123def456\u0022,\u0022current_schema_id\u0022:\u0022sch_abc123def456\u0022,\u0022inventoried_operation\u0022:{\u0022protection_mode\u0022:\u0022blocking\u0022,\u0022total_requests\u0022:12450,\u0022invalid_requests\u0022:27,\u0022last_seen_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022}},{\u0022method\u0022:\u0022POST\u0022,\u0022domain\u0022:\u0022www.example.com\u0022,\u0022path\u0022:\u0022/api/v1/users\u0022,\u0022inventoried\u0022:false,\u0022current_schema_id\u0022:null}],\u0022inventoried_count\u0022:1}",
+                "originalRequest": {
+                  "name": "List operations parsed from a schema",
+                  "description": "List all operations parsed from a specific schema, cross-referenced against the operations that already exist for the service. Each item reports the operation\u0027s method, domain, and path in the normalized form used to match operations, and whether an operation matching it already exists. Tags come from the matching inventory operation and are omitted when it has no tags or no matching inventory operation exists.\nThis is the only endpoint that reports per-operation traffic and validation counts, because a count of invalid requests needs a validation source to count against. Request include=inventoried_operation to return the protection mode, request counts, and last seen timestamp for each operation that already exists.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+                  "method": "GET",
+                  "url": {
+                    "raw": "https://api.fastly.com/api-security/v1/services/3NeCFuZNP1v0iyJ2vmYQI6/schemas/sch_abc123def456/operations?domain=%5B%22example.com%22%2C%22api.example.com%22%5D\u0026include=%5B%22inventoried_operation%22%5D\u0026inventoried=false\u0026limit=100\u0026method=%5B%22GET%22%2C%22POST%22%5D\u0026order=desc\u0026page=0\u0026sort=last_seen_at\u0026tag_name=%5B%22users%22%2C%22internal%22%5D",
+                    "path": [
+                      "api-security",
+                      "v1",
+                      "services",
+                      "3NeCFuZNP1v0iyJ2vmYQI6",
+                      "schemas",
+                      "sch_abc123def456",
+                      "operations?domain=%5B%22example.com%22%2C%22api.example.com%22%5D\u0026include=%5B%22inventoried_operation%22%5D\u0026inventoried=false\u0026limit=100\u0026method=%5B%22GET%22%2C%22POST%22%5D\u0026order=desc\u0026page=0\u0026sort=last_seen_at\u0026tag_name=%5B%22users%22%2C%22internal%22%5D"
+                    ],
+                    "host": [
+                      "https://api.fastly.com"
+                    ],
+                    "query": [
+                      {
+                        "key": "domain",
+                        "description": "Filter operations by fully qualified domain name (exact match)."
+                      },
+                      {
+                        "key": "include",
+                        "description": "Embed related records in each item. Set to inventoried_operation to include the matching operation\u0027s protection mode and traffic counts. Only inventoried_operation_id is returned if omitted."
+                      },
+                      {
+                        "key": "inventoried",
+                        "description": "Filter results by whether a matching record already exists for the service. Set to true to return only records that already exist, or false to return only records that do not yet exist. All records parsed from the schema are returned if omitted."
+                      },
+                      {
+                        "key": "limit",
+                        "description": "The maximum number of results to return per page."
+                      },
+                      {
+                        "key": "method",
+                        "description": "Filter operations by HTTP method."
+                      },
+                      {
+                        "key": "order",
+                        "description": "The sort direction. Defaults to descending, so the most recent results appear first."
+                      },
+                      {
+                        "key": "page",
+                        "description": "The page number to return."
+                      },
+                      {
+                        "key": "sort",
+                        "description": "The field to sort operations by."
+                      },
+                      {
+                        "key": "tag_name",
+                        "description": "Filter operations by tag name. Names are matched against the tags on the service\u0027s matching inventory operation; operations not yet in the inventory never match."
+                      }
+                    ]
+                  },
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "api.fastly.com"
+                    },
+                    {
+                      "key": "Accept",
+                      "value": "application/json"
+                    }
+                  ],
+                  "auth": {
+                    "type": "apikey",
+                    "apikey": [
+                      {
+                        "key": "value",
+                        "value": "{{fastly_key}}",
+                        "type": "string"
+                      },
+                      {
+                        "key": "key",
+                        "value": "Fastly-Key",
+                        "type": "string"
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "folders": [
+              "API Security",
+              "API Enforcement"
+            ],
+            "effectiveAuth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "value",
+                  "value": "{{fastly_key}}",
+                  "type": "string"
+                },
+                {
+                  "key": "key",
+                  "value": "Fastly-Key",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api-security/v1/services/{serviceId}/schemas/{schemaId}/tags": {
+      "get": {
+        "tags": [
+          "API Security / API Enforcement"
+        ],
+        "summary": "List tags parsed from a schema",
+        "description": "List all tags parsed from a specific schema, cross-referenced against the operation tags that already exist for the service. Each item reports the name and description declared in the specification, and whether a tag with that name already exists. Request include=inventoried_tag to return the stored record of each tag that already exists.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+        "operationId": "ListTagsParsedFromASchema",
+        "parameters": [
+          {
+            "name": "serviceId",
+            "in": "path",
+            "description": "Alphanumeric string identifying the service.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "schemaId",
+            "in": "path",
+            "description": "The unique identifier of the schema.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "Embed related records in each item. Set to inventoried_tag to include the matching operation tag\u0027s stored record. Only inventoried_tag_id is returned if omitted.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "inventoried",
+            "in": "query",
+            "description": "Filter results by whether a matching record already exists for the service. Set to true to return only records that already exist, or false to return only records that do not yet exist. All records parsed from the schema are returned if omitted.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "The maximum number of results to return per page.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "The sort direction. Defaults to ascending, so that alphabetical sorts read naturally.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "The page number to return.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "The field to sort tags by.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 The tags parsed from the schema were successfully retrieved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListTagsParsedFromASchema200Response"
+                },
+                "examples": {
+                  "200_The_tags_parsed_from_the_schema_were_successfully_retrieved.": {
+                    "summary": "200 The tags parsed from the schema were successfully retrieved.",
+                    "value": {
+                      "meta": {
+                        "total": 2,
+                        "limit": 100,
+                        "page": 0
+                      },
+                      "data": [
+                        {
+                          "name": "internal",
+                          "description": "Operations that are not publicly documented",
+                          "inventoried": false
+                        },
+                        {
+                          "name": "users",
+                          "description": "Operations for managing users",
+                          "inventoried": true,
+                          "inventoried_tag_id": "tag_abc123def456",
+                          "inventoried_tag": {
+                            "id": "tag_abc123def456",
+                            "name": "users",
+                            "description": "Operations for managing users"
+                          }
+                        }
+                      ],
+                      "inventoried_count": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "apikeyAuth": []
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.fastly.com"
+          }
+        ],
+        "x-postman-variants": [
+          {
+            "name": "List tags parsed from a schema",
+            "id": null,
+            "request": {
+              "name": "List tags parsed from a schema",
+              "description": "List all tags parsed from a specific schema, cross-referenced against the operation tags that already exist for the service. Each item reports the name and description declared in the specification, and whether a tag with that name already exists. Request include=inventoried_tag to return the stored record of each tag that already exists.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+              "method": "GET",
+              "url": {
+                "raw": "{{fastly_url}}/api-security/v1/services/{{service_id}}/schemas/{{schema_id}}/tags",
+                "path": [
+                  "api-security",
+                  "v1",
+                  "services",
+                  "{{service_id}}",
+                  "schemas",
+                  "{{schema_id}}",
+                  "tags"
+                ],
+                "host": [
+                  "{{fastly_url}}"
+                ],
+                "query": [
+                  {
+                    "key": "include",
+                    "description": "Embed related records in each item. Set to inventoried_tag to include the matching operation tag\u0027s stored record. Only inventoried_tag_id is returned if omitted."
+                  },
+                  {
+                    "key": "inventoried",
+                    "description": "Filter results by whether a matching record already exists for the service. Set to true to return only records that already exist, or false to return only records that do not yet exist. All records parsed from the schema are returned if omitted."
+                  },
+                  {
+                    "key": "limit",
+                    "description": "The maximum number of results to return per page."
+                  },
+                  {
+                    "key": "order",
+                    "description": "The sort direction. Defaults to ascending, so that alphabetical sorts read naturally."
+                  },
+                  {
+                    "key": "page",
+                    "description": "The page number to return."
+                  },
+                  {
+                    "key": "sort",
+                    "description": "The field to sort tags by."
+                  }
+                ]
+              },
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "api.fastly.com"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "auth": {
+                "type": "apikey",
+                "apikey": [
+                  {
+                    "key": "value",
+                    "value": "{{fastly_key}}",
+                    "type": "string"
+                  },
+                  {
+                    "key": "key",
+                    "value": "Fastly-Key",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "response": [
+              {
+                "status": "200 The tags parsed from the schema were successfully retrieved.",
+                "name": "200 The tags parsed from the schema were successfully retrieved.",
+                "code": 200,
+                "header": [],
+                "body": "{\u0022meta\u0022:{\u0022total\u0022:2,\u0022limit\u0022:100,\u0022page\u0022:0},\u0022data\u0022:[{\u0022name\u0022:\u0022internal\u0022,\u0022description\u0022:\u0022Operations that are not publicly documented\u0022,\u0022inventoried\u0022:false},{\u0022name\u0022:\u0022users\u0022,\u0022description\u0022:\u0022Operations for managing users\u0022,\u0022inventoried\u0022:true,\u0022inventoried_tag_id\u0022:\u0022tag_abc123def456\u0022,\u0022inventoried_tag\u0022:{\u0022id\u0022:\u0022tag_abc123def456\u0022,\u0022name\u0022:\u0022users\u0022,\u0022description\u0022:\u0022Operations for managing users\u0022}}],\u0022inventoried_count\u0022:1}",
+                "originalRequest": {
+                  "name": "List tags parsed from a schema",
+                  "description": "List all tags parsed from a specific schema, cross-referenced against the operation tags that already exist for the service. Each item reports the name and description declared in the specification, and whether a tag with that name already exists. Request include=inventoried_tag to return the stored record of each tag that already exists.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+                  "method": "GET",
+                  "url": {
+                    "raw": "https://api.fastly.com/api-security/v1/services/3NeCFuZNP1v0iyJ2vmYQI6/schemas/sch_abc123def456/tags?include=%5B%22inventoried_tag%22%5D\u0026inventoried=false\u0026limit=100\u0026order=asc\u0026page=0\u0026sort=name",
+                    "path": [
+                      "api-security",
+                      "v1",
+                      "services",
+                      "3NeCFuZNP1v0iyJ2vmYQI6",
+                      "schemas",
+                      "sch_abc123def456",
+                      "tags?include=%5B%22inventoried_tag%22%5D\u0026inventoried=false\u0026limit=100\u0026order=asc\u0026page=0\u0026sort=name"
+                    ],
+                    "host": [
+                      "https://api.fastly.com"
+                    ],
+                    "query": [
+                      {
+                        "key": "include",
+                        "description": "Embed related records in each item. Set to inventoried_tag to include the matching operation tag\u0027s stored record. Only inventoried_tag_id is returned if omitted."
+                      },
+                      {
+                        "key": "inventoried",
+                        "description": "Filter results by whether a matching record already exists for the service. Set to true to return only records that already exist, or false to return only records that do not yet exist. All records parsed from the schema are returned if omitted."
+                      },
+                      {
+                        "key": "limit",
+                        "description": "The maximum number of results to return per page."
+                      },
+                      {
+                        "key": "order",
+                        "description": "The sort direction. Defaults to ascending, so that alphabetical sorts read naturally."
+                      },
+                      {
+                        "key": "page",
+                        "description": "The page number to return."
+                      },
+                      {
+                        "key": "sort",
+                        "description": "The field to sort tags by."
+                      }
+                    ]
+                  },
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "api.fastly.com"
+                    },
+                    {
+                      "key": "Accept",
+                      "value": "application/json"
+                    }
+                  ],
+                  "auth": {
+                    "type": "apikey",
+                    "apikey": [
+                      {
+                        "key": "value",
+                        "value": "{{fastly_key}}",
+                        "type": "string"
+                      },
+                      {
+                        "key": "key",
+                        "value": "Fastly-Key",
+                        "type": "string"
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "folders": [
+              "API Security",
+              "API Enforcement"
+            ],
+            "effectiveAuth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "value",
+                  "value": "{{fastly_key}}",
+                  "type": "string"
+                },
+                {
+                  "key": "key",
+                  "value": "Fastly-Key",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/api-security/v1/services/{serviceId}/schema-violations": {
+      "get": {
+        "tags": [
+          "API Security / API Enforcement"
+        ],
+        "summary": "List schema violations",
+        "description": "List the requests that failed validation against the specification validating the operation they matched. Use this endpoint to see what schema enforcement is catching: which operations are being violated, how, and by which clients.\nEvery result is a violation. Requests that validate successfully are not recorded, so total is a count of violations rather than a count of requests. Because that count comes from the violation records, it does not always agree with an operation\u0027s invalid_requests, which is maintained over a window defined by the service. Records are read-only and are retained for 7 days.\nViolations in the no_match category matched no operation at all, so those results carry no operation_id, no path_template, and no schema fields. Filtering by operation_id therefore excludes them. To see traffic that matched no operation, filter by violation_category=no_match instead.\nResults are sorted by timestamp, and the search window defaults to the last 24 hours. Use start_time and end_time to change the window, which may not span more than 7 days.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+        "operationId": "ListSchemaViolations",
+        "parameters": [
+          {
+            "name": "serviceId",
+            "in": "path",
+            "description": "Alphanumeric string identifying the service.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "end_time",
+            "in": "query",
+            "description": "The inclusive end of the search window. Only violations with a timestamp at or before this time are returned. Defaults to the time of the request.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "host",
+            "in": "query",
+            "description": "Filter violations by the host the request was sent to (exact match). Repeat the parameter to match any of several hosts.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "The maximum number of results to return per page.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "method",
+            "in": "query",
+            "description": "Filter violations by the HTTP method of the request. Repeat the parameter to match any of several methods.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "operation_id",
+            "in": "query",
+            "description": "Filter violations by the operation the request matched. Matches no violations in the no_match category, which matched no operation. Repeat the parameter to match any of several operations.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "The sort direction on timestamp. Defaults to descending, so the most recent violations appear first. Violations are always sorted by timestamp, so there is no sort parameter.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "The page number to return. Paging depth is bounded, and (page \u002B 1) * limit may not exceed 10000. To reach older violations, narrow start_time and end_time rather than paging deeper.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "path_template",
+            "in": "query",
+            "description": "Filter violations by the path template of the operation the request matched (exact match). Matches no violations in the no_match category, which have no template. Repeat the parameter to match any of several templates.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "description": "Filter violations by the path of the request as it was sent (exact match). To filter by the path template of the operation the request matched, use path_template instead. Repeat the parameter to match any of several paths.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "remote_ip",
+            "in": "query",
+            "description": "Filter violations by client IP address. Each value is either an exact address or a CIDR prefix, IPv4 or IPv6. Repeat the parameter to match any of several addresses or ranges.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "request_id",
+            "in": "query",
+            "description": "Filter violations by request ID. Send a single value to look up one known request, or repeat the parameter to look up several in one call.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "start_time",
+            "in": "query",
+            "description": "The inclusive start of the search window. Only violations with a timestamp at or after this time are returned. Defaults to 24 hours before end_time. Must be earlier than end_time, and the resulting window may not span more than 7 days.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Filter violations by what enforcement did with the request. Repeat the parameter to match any of several statuses.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "violation_category",
+            "in": "query",
+            "description": "Filter violations by whether the request matched an operation. Repeat the parameter to match either category. Currently supported values are no_match and mismatch. Unsupported values return a 400.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
+            "name": "violation_reason",
+            "in": "query",
+            "description": "Filter violations by the specific check the request failed. Repeat the parameter to match any of several reasons. Currently supported values are no_match_unknown_host, no_match_unknown_method, no_match_unknown_path, no_match_path_var_type, mismatch_required_query_param_missing, and mismatch_query_param_type. Unsupported values return a 400.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 A list of schema violations for the service was successfully retrieved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListSchemaViolations200Response"
+                },
+                "examples": {
+                  "200_A_list_of_schema_violations_for_the_service_was_successfully_retrieved.": {
+                    "summary": "200 A list of schema violations for the service was successfully retrieved.",
+                    "value": {
+                      "meta": {
+                        "total": 2,
+                        "limit": 100,
+                        "page": 0
+                      },
+                      "data": [
+                        {
+                          "request_id": "ORkjWUVWFgNJIyKvcSnzmLCsizuPnqhjHvTbwtOxVmTxEgxetXX",
+                          "timestamp": "2024-06-20T19:40:49.000Z",
+                          "status": "block",
+                          "violation_category": "mismatch",
+                          "violation_reason": "mismatch_required_query_param_missing",
+                          "violation_detail": "page_size",
+                          "operation_id": "op_abc123def456",
+                          "path_template": "/api/v1/users/{user_id}",
+                          "schema_id": "sch_abc123def456",
+                          "schema_filename": "petstore-v1.yaml",
+                          "schema_content_hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+                          "config_version": "a3f5c9e1d7b48f2a6c0e9b3d5f7a1c8e2b4d6f8a0c2e4b6d8f0a2c4e6b8d0f2a",
+                          "host": "api.example.com",
+                          "method": "GET",
+                          "path": "/api/v1/users/12345",
+                          "remote_ip": "192.0.2.10",
+                          "user_agent": "curl/8.4.0",
+                          "agent_response": 406
+                        },
+                        {
+                          "request_id": "PSljXVWXGgOKJzLwdTozmNDtjavQoriklwUcxuPyWnUyFhyfuYY",
+                          "timestamp": "2024-06-20T19:38:02.000Z",
+                          "status": "log",
+                          "violation_category": "no_match",
+                          "violation_reason": "no_match_unknown_path",
+                          "config_version": "a3f5c9e1d7b48f2a6c0e9b3d5f7a1c8e2b4d6f8a0c2e4b6d8f0a2c4e6b8d0f2a",
+                          "host": "api.example.com",
+                          "method": "POST",
+                          "path": "/api/v1/unknown",
+                          "remote_ip": "198.51.100.24",
+                          "user_agent": "curl/8.4.0",
+                          "agent_response": 200,
+                          "service_response": 404,
+                          "response_size": 1024,
+                          "response_time": 42
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "apikeyAuth": []
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.fastly.com"
+          }
+        ],
+        "x-postman-variants": [
+          {
+            "name": "List schema violations",
+            "id": null,
+            "request": {
+              "name": "List schema violations",
+              "description": "List the requests that failed validation against the specification validating the operation they matched. Use this endpoint to see what schema enforcement is catching: which operations are being violated, how, and by which clients.\nEvery result is a violation. Requests that validate successfully are not recorded, so total is a count of violations rather than a count of requests. Because that count comes from the violation records, it does not always agree with an operation\u0027s invalid_requests, which is maintained over a window defined by the service. Records are read-only and are retained for 7 days.\nViolations in the no_match category matched no operation at all, so those results carry no operation_id, no path_template, and no schema fields. Filtering by operation_id therefore excludes them. To see traffic that matched no operation, filter by violation_category=no_match instead.\nResults are sorted by timestamp, and the search window defaults to the last 24 hours. Use start_time and end_time to change the window, which may not span more than 7 days.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+              "method": "GET",
+              "url": {
+                "raw": "{{fastly_url}}/api-security/v1/services/{{service_id}}/schema-violations",
+                "path": [
+                  "api-security",
+                  "v1",
+                  "services",
+                  "{{service_id}}",
+                  "schema-violations"
+                ],
+                "host": [
+                  "{{fastly_url}}"
+                ],
+                "query": [
+                  {
+                    "key": "end_time",
+                    "description": "The inclusive end of the search window. Only violations with a timestamp at or before this time are returned. Defaults to the time of the request."
+                  },
+                  {
+                    "key": "host",
+                    "description": "Filter violations by the host the request was sent to (exact match). Repeat the parameter to match any of several hosts."
+                  },
+                  {
+                    "key": "limit",
+                    "description": "The maximum number of results to return per page."
+                  },
+                  {
+                    "key": "method",
+                    "description": "Filter violations by the HTTP method of the request. Repeat the parameter to match any of several methods."
+                  },
+                  {
+                    "key": "operation_id",
+                    "description": "Filter violations by the operation the request matched. Matches no violations in the no_match category, which matched no operation. Repeat the parameter to match any of several operations."
+                  },
+                  {
+                    "key": "order",
+                    "description": "The sort direction on timestamp. Defaults to descending, so the most recent violations appear first. Violations are always sorted by timestamp, so there is no sort parameter."
+                  },
+                  {
+                    "key": "page",
+                    "description": "The page number to return. Paging depth is bounded, and (page \u002B 1) * limit may not exceed 10000. To reach older violations, narrow start_time and end_time rather than paging deeper."
+                  },
+                  {
+                    "key": "path_template",
+                    "description": "Filter violations by the path template of the operation the request matched (exact match). Matches no violations in the no_match category, which have no template. Repeat the parameter to match any of several templates."
+                  },
+                  {
+                    "key": "path",
+                    "description": "Filter violations by the path of the request as it was sent (exact match). To filter by the path template of the operation the request matched, use path_template instead. Repeat the parameter to match any of several paths."
+                  },
+                  {
+                    "key": "remote_ip",
+                    "description": "Filter violations by client IP address. Each value is either an exact address or a CIDR prefix, IPv4 or IPv6. Repeat the parameter to match any of several addresses or ranges."
+                  },
+                  {
+                    "key": "request_id",
+                    "description": "Filter violations by request ID. Send a single value to look up one known request, or repeat the parameter to look up several in one call."
+                  },
+                  {
+                    "key": "start_time",
+                    "description": "The inclusive start of the search window. Only violations with a timestamp at or after this time are returned. Defaults to 24 hours before end_time. Must be earlier than end_time, and the resulting window may not span more than 7 days."
+                  },
+                  {
+                    "key": "status",
+                    "description": "Filter violations by what enforcement did with the request. Repeat the parameter to match any of several statuses."
+                  },
+                  {
+                    "key": "violation_category",
+                    "description": "Filter violations by whether the request matched an operation. Repeat the parameter to match either category. Currently supported values are no_match and mismatch. Unsupported values return a 400."
+                  },
+                  {
+                    "key": "violation_reason",
+                    "description": "Filter violations by the specific check the request failed. Repeat the parameter to match any of several reasons. Currently supported values are no_match_unknown_host, no_match_unknown_method, no_match_unknown_path, no_match_path_var_type, mismatch_required_query_param_missing, and mismatch_query_param_type. Unsupported values return a 400."
+                  }
+                ]
+              },
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "api.fastly.com"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "auth": {
+                "type": "apikey",
+                "apikey": [
+                  {
+                    "key": "value",
+                    "value": "{{fastly_key}}",
+                    "type": "string"
+                  },
+                  {
+                    "key": "key",
+                    "value": "Fastly-Key",
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "response": [
+              {
+                "status": "200 A list of schema violations for the service was successfully retrieved.",
+                "name": "200 A list of schema violations for the service was successfully retrieved.",
+                "code": 200,
+                "header": [],
+                "body": "{\u0022meta\u0022:{\u0022total\u0022:2,\u0022limit\u0022:100,\u0022page\u0022:0},\u0022data\u0022:[{\u0022request_id\u0022:\u0022ORkjWUVWFgNJIyKvcSnzmLCsizuPnqhjHvTbwtOxVmTxEgxetXX\u0022,\u0022timestamp\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022status\u0022:\u0022block\u0022,\u0022violation_category\u0022:\u0022mismatch\u0022,\u0022violation_reason\u0022:\u0022mismatch_required_query_param_missing\u0022,\u0022violation_detail\u0022:\u0022page_size\u0022,\u0022operation_id\u0022:\u0022op_abc123def456\u0022,\u0022path_template\u0022:\u0022/api/v1/users/{user_id}\u0022,\u0022schema_id\u0022:\u0022sch_abc123def456\u0022,\u0022schema_filename\u0022:\u0022petstore-v1.yaml\u0022,\u0022schema_content_hash\u0022:\u00229f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\u0022,\u0022config_version\u0022:\u0022a3f5c9e1d7b48f2a6c0e9b3d5f7a1c8e2b4d6f8a0c2e4b6d8f0a2c4e6b8d0f2a\u0022,\u0022host\u0022:\u0022api.example.com\u0022,\u0022method\u0022:\u0022GET\u0022,\u0022path\u0022:\u0022/api/v1/users/12345\u0022,\u0022remote_ip\u0022:\u0022192.0.2.10\u0022,\u0022user_agent\u0022:\u0022curl/8.4.0\u0022,\u0022agent_response\u0022:406},{\u0022request_id\u0022:\u0022PSljXVWXGgOKJzLwdTozmNDtjavQoriklwUcxuPyWnUyFhyfuYY\u0022,\u0022timestamp\u0022:\u00222024-06-20T19:38:02.000Z\u0022,\u0022status\u0022:\u0022log\u0022,\u0022violation_category\u0022:\u0022no_match\u0022,\u0022violation_reason\u0022:\u0022no_match_unknown_path\u0022,\u0022config_version\u0022:\u0022a3f5c9e1d7b48f2a6c0e9b3d5f7a1c8e2b4d6f8a0c2e4b6d8f0a2c4e6b8d0f2a\u0022,\u0022host\u0022:\u0022api.example.com\u0022,\u0022method\u0022:\u0022POST\u0022,\u0022path\u0022:\u0022/api/v1/unknown\u0022,\u0022remote_ip\u0022:\u0022198.51.100.24\u0022,\u0022user_agent\u0022:\u0022curl/8.4.0\u0022,\u0022agent_response\u0022:200,\u0022service_response\u0022:404,\u0022response_size\u0022:1024,\u0022response_time\u0022:42}]}",
+                "originalRequest": {
+                  "name": "List schema violations",
+                  "description": "List the requests that failed validation against the specification validating the operation they matched. Use this endpoint to see what schema enforcement is catching: which operations are being violated, how, and by which clients.\nEvery result is a violation. Requests that validate successfully are not recorded, so total is a count of violations rather than a count of requests. Because that count comes from the violation records, it does not always agree with an operation\u0027s invalid_requests, which is maintained over a window defined by the service. Records are read-only and are retained for 7 days.\nViolations in the no_match category matched no operation at all, so those results carry no operation_id, no path_template, and no schema fields. Filtering by operation_id therefore excludes them. To see traffic that matched no operation, filter by violation_category=no_match instead.\nResults are sorted by timestamp, and the search window defaults to the last 24 hours. Use start_time and end_time to change the window, which may not span more than 7 days.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+                  "method": "GET",
+                  "url": {
+                    "raw": "https://api.fastly.com/api-security/v1/services/3NeCFuZNP1v0iyJ2vmYQI6/schema-violations?end_time=2024-06-20T23%3A59%3A59Z\u0026host=%5B%22api.example.com%22%5D\u0026limit=100\u0026method=%5B%22GET%22%2C%22POST%22%5D\u0026operation_id=%5B%22op_abc123def456%22%5D\u0026order=desc\u0026page=0\u0026path_template=%5B%22%2Fapi%2Fv1%2Fusers%2F%7Buser_id%7D%22%5D\u0026path=%5B%22%2Fapi%2Fv1%2Fusers%2F12345%22%5D\u0026remote_ip=%5B%22192.0.2.10%22%2C%22198.51.100.0%2F24%22%5D\u0026request_id=%5B%22ORkjWUVWFgNJIyKvcSnzmLCsizuPnqhjHvTbwtOxVmTxEgxetXX%22%5D\u0026start_time=2024-06-19T00%3A00%3A00Z\u0026status=%5B%22block%22%5D\u0026violation_category=%5B%22no_match%22%5D\u0026violation_reason=%5B%22mismatch_required_query_param_missing%22%2C%22mismatch_query_param_type%22%5D",
+                    "path": [
+                      "api-security",
+                      "v1",
+                      "services",
+                      "3NeCFuZNP1v0iyJ2vmYQI6",
+                      "schema-violations?end_time=2024-06-20T23%3A59%3A59Z\u0026host=%5B%22api.example.com%22%5D\u0026limit=100\u0026method=%5B%22GET%22%2C%22POST%22%5D\u0026operation_id=%5B%22op_abc123def456%22%5D\u0026order=desc\u0026page=0\u0026path_template=%5B%22%2Fapi%2Fv1%2Fusers%2F%7Buser_id%7D%22%5D\u0026path=%5B%22%2Fapi%2Fv1%2Fusers%2F12345%22%5D\u0026remote_ip=%5B%22192.0.2.10%22%2C%22198.51.100.0%2F24%22%5D\u0026request_id=%5B%22ORkjWUVWFgNJIyKvcSnzmLCsizuPnqhjHvTbwtOxVmTxEgxetXX%22%5D\u0026start_time=2024-06-19T00%3A00%3A00Z\u0026status=%5B%22block%22%5D\u0026violation_category=%5B%22no_match%22%5D\u0026violation_reason=%5B%22mismatch_required_query_param_missing%22%2C%22mismatch_query_param_type%22%5D"
+                    ],
+                    "host": [
+                      "https://api.fastly.com"
+                    ],
+                    "query": [
+                      {
+                        "key": "end_time",
+                        "description": "The inclusive end of the search window. Only violations with a timestamp at or before this time are returned. Defaults to the time of the request."
+                      },
+                      {
+                        "key": "host",
+                        "description": "Filter violations by the host the request was sent to (exact match). Repeat the parameter to match any of several hosts."
+                      },
+                      {
+                        "key": "limit",
+                        "description": "The maximum number of results to return per page."
+                      },
+                      {
+                        "key": "method",
+                        "description": "Filter violations by the HTTP method of the request. Repeat the parameter to match any of several methods."
+                      },
+                      {
+                        "key": "operation_id",
+                        "description": "Filter violations by the operation the request matched. Matches no violations in the no_match category, which matched no operation. Repeat the parameter to match any of several operations."
+                      },
+                      {
+                        "key": "order",
+                        "description": "The sort direction on timestamp. Defaults to descending, so the most recent violations appear first. Violations are always sorted by timestamp, so there is no sort parameter."
+                      },
+                      {
+                        "key": "page",
+                        "description": "The page number to return. Paging depth is bounded, and (page \u002B 1) * limit may not exceed 10000. To reach older violations, narrow start_time and end_time rather than paging deeper."
+                      },
+                      {
+                        "key": "path_template",
+                        "description": "Filter violations by the path template of the operation the request matched (exact match). Matches no violations in the no_match category, which have no template. Repeat the parameter to match any of several templates."
+                      },
+                      {
+                        "key": "path",
+                        "description": "Filter violations by the path of the request as it was sent (exact match). To filter by the path template of the operation the request matched, use path_template instead. Repeat the parameter to match any of several paths."
+                      },
+                      {
+                        "key": "remote_ip",
+                        "description": "Filter violations by client IP address. Each value is either an exact address or a CIDR prefix, IPv4 or IPv6. Repeat the parameter to match any of several addresses or ranges."
+                      },
+                      {
+                        "key": "request_id",
+                        "description": "Filter violations by request ID. Send a single value to look up one known request, or repeat the parameter to look up several in one call."
+                      },
+                      {
+                        "key": "start_time",
+                        "description": "The inclusive start of the search window. Only violations with a timestamp at or after this time are returned. Defaults to 24 hours before end_time. Must be earlier than end_time, and the resulting window may not span more than 7 days."
+                      },
+                      {
+                        "key": "status",
+                        "description": "Filter violations by what enforcement did with the request. Repeat the parameter to match any of several statuses."
+                      },
+                      {
+                        "key": "violation_category",
+                        "description": "Filter violations by whether the request matched an operation. Repeat the parameter to match either category. Currently supported values are no_match and mismatch. Unsupported values return a 400."
+                      },
+                      {
+                        "key": "violation_reason",
+                        "description": "Filter violations by the specific check the request failed. Repeat the parameter to match any of several reasons. Currently supported values are no_match_unknown_host, no_match_unknown_method, no_match_unknown_path, no_match_path_var_type, mismatch_required_query_param_missing, and mismatch_query_param_type. Unsupported values return a 400."
+                      }
+                    ]
+                  },
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "api.fastly.com"
+                    },
+                    {
+                      "key": "Accept",
+                      "value": "application/json"
+                    }
+                  ],
+                  "auth": {
+                    "type": "apikey",
+                    "apikey": [
+                      {
+                        "key": "value",
+                        "value": "{{fastly_key}}",
+                        "type": "string"
+                      },
+                      {
+                        "key": "key",
+                        "value": "Fastly-Key",
+                        "type": "string"
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "folders": [
+              "API Security",
+              "API Enforcement"
+            ],
+            "effectiveAuth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "value",
+                  "value": "{{fastly_key}}",
+                  "type": "string"
+                },
+                {
+                  "key": "key",
+                  "value": "Fastly-Key",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
     "/api-security/v1/services/{serviceId}/discovered-operations": {
       "get": {
         "tags": [
@@ -18317,6 +20852,19 @@
             }
           },
           {
+            "name": "schema_id",
+            "in": "query",
+            "description": "Filter operations by the schema currently used as their validation source. Only operations whose schema_id matches this value are returned, so operations with no validation source never match. Combines with the other filters, including tag_id, in which case only this schema\u0027s operations that carry the tag are returned. An unknown or deleted schema ID returns an empty result set rather than an error.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example1": {
+                "value": ""
+              }
+            }
+          },
+          {
             "name": "status",
             "in": "query",
             "description": "Filter operations by status. Defaults to SAVED if omitted.",
@@ -18373,7 +20921,11 @@
                           "created_at": "2024-06-20T19:40:49.000Z",
                           "updated_at": "2024-06-20T19:40:49.000Z",
                           "last_seen_at": "2024-06-20T19:40:49.000Z",
-                          "rps": 125.5
+                          "rps": 125.5,
+                          "protection_mode": "blocking",
+                          "schema_id": "sch_abc123def456",
+                          "schema_filename": "petstore-v1.yaml",
+                          "schema_content_hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
                         },
                         {
                           "id": "op_def456ghi789",
@@ -18386,7 +20938,8 @@
                           "created_at": "2024-06-20T19:40:49.000Z",
                           "updated_at": "2024-06-20T19:40:49.000Z",
                           "last_seen_at": "2024-06-20T19:40:49.000Z",
-                          "rps": 42.3
+                          "rps": 42.3,
+                          "protection_mode": "off"
                         }
                       ]
                     }
@@ -18448,6 +21001,10 @@
                     "description": "Filter operations by path (exact match)."
                   },
                   {
+                    "key": "schema_id",
+                    "description": "Filter operations by the schema currently used as their validation source. Only operations whose schema_id matches this value are returned, so operations with no validation source never match. Combines with the other filters, including tag_id, in which case only this schema\u0027s operations that carry the tag are returned. An unknown or deleted schema ID returns an empty result set rather than an error."
+                  },
+                  {
                     "key": "status",
                     "description": "Filter operations by status. Defaults to SAVED if omitted."
                   },
@@ -18489,19 +21046,19 @@
                 "name": "200 A list of operations for the service was successfully retrieved.",
                 "code": 200,
                 "header": [],
-                "body": "{\u0022meta\u0022:{\u0022limit\u0022:100,\u0022total\u0022:2},\u0022data\u0022:[{\u0022id\u0022:\u0022op_abc123def456\u0022,\u0022method\u0022:\u0022GET\u0022,\u0022domain\u0022:\u0022api.example.com\u0022,\u0022path\u0022:\u0022/users\u0022,\u0022description\u0022:\u0022Retrieve all users\u0022,\u0022tag_ids\u0022:[\u0022tag_abc123def456\u0022],\u0022status\u0022:\u0022SAVED\u0022,\u0022created_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022updated_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022last_seen_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022rps\u0022:125.5},{\u0022id\u0022:\u0022op_def456ghi789\u0022,\u0022method\u0022:\u0022POST\u0022,\u0022domain\u0022:\u0022api.example.com\u0022,\u0022path\u0022:\u0022/users\u0022,\u0022description\u0022:\u0022Create a new user\u0022,\u0022tag_ids\u0022:[],\u0022status\u0022:\u0022SAVED\u0022,\u0022created_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022updated_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022last_seen_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022rps\u0022:42.3}]}",
+                "body": "{\u0022meta\u0022:{\u0022limit\u0022:100,\u0022total\u0022:2},\u0022data\u0022:[{\u0022id\u0022:\u0022op_abc123def456\u0022,\u0022method\u0022:\u0022GET\u0022,\u0022domain\u0022:\u0022api.example.com\u0022,\u0022path\u0022:\u0022/users\u0022,\u0022description\u0022:\u0022Retrieve all users\u0022,\u0022tag_ids\u0022:[\u0022tag_abc123def456\u0022],\u0022status\u0022:\u0022SAVED\u0022,\u0022created_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022updated_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022last_seen_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022rps\u0022:125.5,\u0022protection_mode\u0022:\u0022blocking\u0022,\u0022schema_id\u0022:\u0022sch_abc123def456\u0022,\u0022schema_filename\u0022:\u0022petstore-v1.yaml\u0022,\u0022schema_content_hash\u0022:\u00229f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\u0022},{\u0022id\u0022:\u0022op_def456ghi789\u0022,\u0022method\u0022:\u0022POST\u0022,\u0022domain\u0022:\u0022api.example.com\u0022,\u0022path\u0022:\u0022/users\u0022,\u0022description\u0022:\u0022Create a new user\u0022,\u0022tag_ids\u0022:[],\u0022status\u0022:\u0022SAVED\u0022,\u0022created_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022updated_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022last_seen_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022rps\u0022:42.3,\u0022protection_mode\u0022:\u0022off\u0022}]}",
                 "originalRequest": {
                   "name": "List operations",
                   "description": "List all operations associated with a specific service. Optionally filter operations by tag ID.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
                   "method": "GET",
                   "url": {
-                    "raw": "https://api.fastly.com/api-security/v1/services/3NeCFuZNP1v0iyJ2vmYQI6/operations?domain=%5B%22example.com%22%2C%22api.example.com%22%5D\u0026limit=100\u0026method=%5B%22GET%22%2C%22POST%22%5D\u0026page=1\u0026path=%2Fapi%2Fv1%2Fusers\u0026status=SAVED\u0026tag_id=tag_abc123def456",
+                    "raw": "https://api.fastly.com/api-security/v1/services/3NeCFuZNP1v0iyJ2vmYQI6/operations?domain=%5B%22example.com%22%2C%22api.example.com%22%5D\u0026limit=100\u0026method=%5B%22GET%22%2C%22POST%22%5D\u0026page=1\u0026path=%2Fapi%2Fv1%2Fusers\u0026schema_id=sch_abc123def456\u0026status=SAVED\u0026tag_id=tag_abc123def456",
                     "path": [
                       "api-security",
                       "v1",
                       "services",
                       "3NeCFuZNP1v0iyJ2vmYQI6",
-                      "operations?domain=%5B%22example.com%22%2C%22api.example.com%22%5D\u0026limit=100\u0026method=%5B%22GET%22%2C%22POST%22%5D\u0026page=1\u0026path=%2Fapi%2Fv1%2Fusers\u0026status=SAVED\u0026tag_id=tag_abc123def456"
+                      "operations?domain=%5B%22example.com%22%2C%22api.example.com%22%5D\u0026limit=100\u0026method=%5B%22GET%22%2C%22POST%22%5D\u0026page=1\u0026path=%2Fapi%2Fv1%2Fusers\u0026schema_id=sch_abc123def456\u0026status=SAVED\u0026tag_id=tag_abc123def456"
                     ],
                     "host": [
                       "https://api.fastly.com"
@@ -18526,6 +21083,10 @@
                       {
                         "key": "path",
                         "description": "Filter operations by path (exact match)."
+                      },
+                      {
+                        "key": "schema_id",
+                        "description": "Filter operations by the schema currently used as their validation source. Only operations whose schema_id matches this value are returned, so operations with no validation source never match. Combines with the other filters, including tag_id, in which case only this schema\u0027s operations that carry the tag are returned. An unknown or deleted schema ID returns an empty result set rather than an error."
                       },
                       {
                         "key": "status",
@@ -18651,7 +21212,8 @@
                       "created_at": "2024-06-20T19:40:49.000Z",
                       "updated_at": "2024-06-20T19:40:49.000Z",
                       "last_seen_at": "2024-06-20T19:40:49.000Z",
-                      "rps": 0
+                      "rps": 0,
+                      "protection_mode": "off"
                     }
                   }
                 }
@@ -18681,7 +21243,8 @@
                       "created_at": "2024-06-20T19:40:49.000Z",
                       "updated_at": "2024-06-20T19:40:49.000Z",
                       "last_seen_at": "2024-06-20T19:40:49.000Z",
-                      "rps": 0
+                      "rps": 0,
+                      "protection_mode": "off"
                     }
                   }
                 }
@@ -18762,7 +21325,7 @@
                 "name": "201 The operation was successfully created.",
                 "code": 201,
                 "header": [],
-                "body": "{\u0022id\u0022:\u0022op_abc123def456\u0022,\u0022method\u0022:\u0022GET\u0022,\u0022domain\u0022:\u0022www.example.com\u0022,\u0022path\u0022:\u0022/api/v1/users/{var1}\u0022,\u0022description\u0022:\u0022Retrieve user information\u0022,\u0022tag_ids\u0022:[\u0022tag_abc123def456\u0022],\u0022status\u0022:\u0022SAVED\u0022,\u0022created_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022updated_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022last_seen_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022rps\u0022:0}",
+                "body": "{\u0022id\u0022:\u0022op_abc123def456\u0022,\u0022method\u0022:\u0022GET\u0022,\u0022domain\u0022:\u0022www.example.com\u0022,\u0022path\u0022:\u0022/api/v1/users/{var1}\u0022,\u0022description\u0022:\u0022Retrieve user information\u0022,\u0022tag_ids\u0022:[\u0022tag_abc123def456\u0022],\u0022status\u0022:\u0022SAVED\u0022,\u0022created_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022updated_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022last_seen_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022rps\u0022:0,\u0022protection_mode\u0022:\u0022off\u0022}",
                 "originalRequest": {
                   "name": "Create operation",
                   "description": "Create a new operation associated with a specific service.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
@@ -18920,7 +21483,8 @@
                             "created_at": "2024-06-20T19:40:49.000Z",
                             "updated_at": "2024-06-20T19:40:49.000Z",
                             "last_seen_at": "2024-06-20T19:40:49.000Z",
-                            "rps": 0
+                            "rps": 0,
+                            "protection_mode": "off"
                           }
                         },
                         {
@@ -18937,7 +21501,8 @@
                             "created_at": "2024-06-20T19:40:49.000Z",
                             "updated_at": "2024-06-20T19:40:49.000Z",
                             "last_seen_at": "2024-06-20T19:40:49.000Z",
-                            "rps": 0
+                            "rps": 0,
+                            "protection_mode": "off"
                           }
                         }
                       ]
@@ -18975,7 +21540,8 @@
                             "created_at": "2024-06-20T19:40:49.000Z",
                             "updated_at": "2024-06-20T19:40:49.000Z",
                             "last_seen_at": "2024-06-20T19:40:49.000Z",
-                            "rps": 0
+                            "rps": 0,
+                            "protection_mode": "off"
                           }
                         },
                         {
@@ -18992,7 +21558,8 @@
                             "created_at": "2024-06-20T19:40:49.000Z",
                             "updated_at": "2024-06-20T19:40:49.000Z",
                             "last_seen_at": "2024-06-20T19:40:49.000Z",
-                            "rps": 0
+                            "rps": 0,
+                            "protection_mode": "off"
                           }
                         }
                       ]
@@ -19076,7 +21643,7 @@
                 "name": "207 Multi-status response indicating the result of each operation creation.",
                 "code": 207,
                 "header": [],
-                "body": "{\u0022data\u0022:[{\u0022id\u0022:\u0022op_abc123def456\u0022,\u0022status_code\u0022:201,\u0022operation\u0022:{\u0022id\u0022:\u0022op_abc123def456\u0022,\u0022method\u0022:\u0022GET\u0022,\u0022domain\u0022:\u0022api.example.com\u0022,\u0022path\u0022:\u0022/users\u0022,\u0022description\u0022:\u0022Retrieve all users\u0022,\u0022tag_ids\u0022:[\u0022tag_abc123def456\u0022],\u0022status\u0022:\u0022SAVED\u0022,\u0022created_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022updated_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022last_seen_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022rps\u0022:0}},{\u0022id\u0022:\u0022op_def456ghi789\u0022,\u0022status_code\u0022:201,\u0022operation\u0022:{\u0022id\u0022:\u0022op_def456ghi789\u0022,\u0022method\u0022:\u0022POST\u0022,\u0022domain\u0022:\u0022api.example.com\u0022,\u0022path\u0022:\u0022/users\u0022,\u0022description\u0022:\u0022Create a new user\u0022,\u0022tag_ids\u0022:[],\u0022status\u0022:\u0022SAVED\u0022,\u0022created_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022updated_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022last_seen_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022rps\u0022:0}}]}",
+                "body": "{\u0022data\u0022:[{\u0022id\u0022:\u0022op_abc123def456\u0022,\u0022status_code\u0022:201,\u0022operation\u0022:{\u0022id\u0022:\u0022op_abc123def456\u0022,\u0022method\u0022:\u0022GET\u0022,\u0022domain\u0022:\u0022api.example.com\u0022,\u0022path\u0022:\u0022/users\u0022,\u0022description\u0022:\u0022Retrieve all users\u0022,\u0022tag_ids\u0022:[\u0022tag_abc123def456\u0022],\u0022status\u0022:\u0022SAVED\u0022,\u0022created_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022updated_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022last_seen_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022rps\u0022:0,\u0022protection_mode\u0022:\u0022off\u0022}},{\u0022id\u0022:\u0022op_def456ghi789\u0022,\u0022status_code\u0022:201,\u0022operation\u0022:{\u0022id\u0022:\u0022op_def456ghi789\u0022,\u0022method\u0022:\u0022POST\u0022,\u0022domain\u0022:\u0022api.example.com\u0022,\u0022path\u0022:\u0022/users\u0022,\u0022description\u0022:\u0022Create a new user\u0022,\u0022tag_ids\u0022:[],\u0022status\u0022:\u0022SAVED\u0022,\u0022created_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022updated_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022last_seen_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022rps\u0022:0,\u0022protection_mode\u0022:\u0022off\u0022}}]}",
                 "originalRequest": {
                   "name": "Bulk create operations",
                   "description": "Create multiple operations associated with a specific service in a single request.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
@@ -19700,7 +22267,11 @@
                       "created_at": "2024-06-20T19:40:49.000Z",
                       "updated_at": "2024-06-20T19:40:49.000Z",
                       "last_seen_at": "2024-06-20T19:40:49.000Z",
-                      "rps": 125.5
+                      "rps": 125.5,
+                      "protection_mode": "blocking",
+                      "schema_id": "sch_abc123def456",
+                      "schema_filename": "petstore-v1.yaml",
+                      "schema_content_hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
                     }
                   }
                 }
@@ -19773,7 +22344,7 @@
                 "name": "200 The operation was successfully retrieved.",
                 "code": 200,
                 "header": [],
-                "body": "{\u0022id\u0022:\u0022op_abc123def456\u0022,\u0022method\u0022:\u0022GET\u0022,\u0022domain\u0022:\u0022www.example.com\u0022,\u0022path\u0022:\u0022/api/v1/users/{var1}\u0022,\u0022description\u0022:\u0022Retrieve user information\u0022,\u0022tag_ids\u0022:[\u0022tag_abc123def456\u0022],\u0022status\u0022:\u0022SAVED\u0022,\u0022created_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022updated_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022last_seen_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022rps\u0022:125.5}",
+                "body": "{\u0022id\u0022:\u0022op_abc123def456\u0022,\u0022method\u0022:\u0022GET\u0022,\u0022domain\u0022:\u0022www.example.com\u0022,\u0022path\u0022:\u0022/api/v1/users/{var1}\u0022,\u0022description\u0022:\u0022Retrieve user information\u0022,\u0022tag_ids\u0022:[\u0022tag_abc123def456\u0022],\u0022status\u0022:\u0022SAVED\u0022,\u0022created_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022updated_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022last_seen_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022rps\u0022:125.5,\u0022protection_mode\u0022:\u0022blocking\u0022,\u0022schema_id\u0022:\u0022sch_abc123def456\u0022,\u0022schema_filename\u0022:\u0022petstore-v1.yaml\u0022,\u0022schema_content_hash\u0022:\u00229f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\u0022}",
                 "originalRequest": {
                   "name": "Retrieve operation",
                   "description": "Get a specific operation associated with a service.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
@@ -20006,7 +22577,7 @@
           "API Security / Operations"
         ],
         "summary": "Update operation",
-        "description": "Partially update an existing operation associated with a specific service.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+        "description": "Partially update an existing operation associated with a specific service. Fields omitted from the request body retain their current values.\nUse this endpoint to change an existing operation\u0027s protection_mode. Operations created with the create operation and bulk create operations endpoints start with a protection mode of off. Applying a schema sets the mode for new operations and existing operations receiving a validation source for the first time. Operations that already have a validation source keep their current mode when a schema is applied.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
         "operationId": "UpdateOperation",
         "parameters": [
           {
@@ -20041,7 +22612,8 @@
                     "tag_ids": [
                       "tag_abc123def456",
                       "tag_def456ghi789"
-                    ]
+                    ],
+                    "protection_mode": "blocking"
                   }
                 }
               }
@@ -20073,7 +22645,11 @@
                       "created_at": "2024-06-20T19:40:49.000Z",
                       "updated_at": "2024-06-21T10:30:00.000Z",
                       "last_seen_at": "2024-06-20T19:40:49.000Z",
-                      "rps": 125.5
+                      "rps": 125.5,
+                      "protection_mode": "blocking",
+                      "schema_id": "sch_abc123def456",
+                      "schema_filename": "petstore-v1.yaml",
+                      "schema_content_hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
                     }
                   }
                 }
@@ -20097,7 +22673,7 @@
             "id": null,
             "request": {
               "name": "Update operation",
-              "description": "Partially update an existing operation associated with a specific service.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+              "description": "Partially update an existing operation associated with a specific service. Fields omitted from the request body retain their current values.\nUse this endpoint to change an existing operation\u0027s protection_mode. Operations created with the create operation and bulk create operations endpoints start with a protection mode of off. Applying a schema sets the mode for new operations and existing operations receiving a validation source for the first time. Operations that already have a validation source keep their current mode when a schema is applied.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
               "method": "PATCH",
               "url": {
                 "raw": "{{fastly_url}}/api-security/v1/services/{{service_id}}/operations/{{operation_id}}",
@@ -20145,7 +22721,7 @@
               },
               "body": {
                 "mode": "raw",
-                "raw": "{\u0022description\u0022:\u0022Updated description for the operation\u0022,\u0022tag_ids\u0022:[\u0022tag_abc123def456\u0022,\u0022tag_def456ghi789\u0022]}"
+                "raw": "{\u0022description\u0022:\u0022Updated description for the operation\u0022,\u0022tag_ids\u0022:[\u0022tag_abc123def456\u0022,\u0022tag_def456ghi789\u0022],\u0022protection_mode\u0022:\u0022blocking\u0022}"
               }
             },
             "response": [
@@ -20154,10 +22730,10 @@
                 "name": "200 The operation was successfully updated.",
                 "code": 200,
                 "header": [],
-                "body": "{\u0022id\u0022:\u0022op_abc123def456\u0022,\u0022method\u0022:\u0022GET\u0022,\u0022domain\u0022:\u0022www.example.com\u0022,\u0022path\u0022:\u0022/api/v1/users/{var1}\u0022,\u0022description\u0022:\u0022Updated description for the operation\u0022,\u0022tag_ids\u0022:[\u0022tag_abc123def456\u0022,\u0022tag_def456ghi789\u0022],\u0022status\u0022:\u0022SAVED\u0022,\u0022created_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022updated_at\u0022:\u00222024-06-21T10:30:00.000Z\u0022,\u0022last_seen_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022rps\u0022:125.5}",
+                "body": "{\u0022id\u0022:\u0022op_abc123def456\u0022,\u0022method\u0022:\u0022GET\u0022,\u0022domain\u0022:\u0022www.example.com\u0022,\u0022path\u0022:\u0022/api/v1/users/{var1}\u0022,\u0022description\u0022:\u0022Updated description for the operation\u0022,\u0022tag_ids\u0022:[\u0022tag_abc123def456\u0022,\u0022tag_def456ghi789\u0022],\u0022status\u0022:\u0022SAVED\u0022,\u0022created_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022updated_at\u0022:\u00222024-06-21T10:30:00.000Z\u0022,\u0022last_seen_at\u0022:\u00222024-06-20T19:40:49.000Z\u0022,\u0022rps\u0022:125.5,\u0022protection_mode\u0022:\u0022blocking\u0022,\u0022schema_id\u0022:\u0022sch_abc123def456\u0022,\u0022schema_filename\u0022:\u0022petstore-v1.yaml\u0022,\u0022schema_content_hash\u0022:\u00229f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\u0022}",
                 "originalRequest": {
                   "name": "Update operation",
-                  "description": "Partially update an existing operation associated with a specific service.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
+                  "description": "Partially update an existing operation associated with a specific service. Fields omitted from the request body retain their current values.\nUse this endpoint to change an existing operation\u0027s protection_mode. Operations created with the create operation and bulk create operations endpoints start with a protection mode of off. Applying a schema sets the mode for new operations and existing operations receiving a validation source for the first time. Operations that already have a validation source keep their current mode when a schema is applied.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n",
                   "method": "PATCH",
                   "url": {
                     "raw": "https://api.fastly.com/api-security/v1/services/3NeCFuZNP1v0iyJ2vmYQI6/operations/op_abc123def456",
@@ -20205,7 +22781,7 @@
                   },
                   "body": {
                     "mode": "raw",
-                    "raw": "{\u0022description\u0022:\u0022Updated description for the operation\u0022,\u0022tag_ids\u0022:[\u0022tag_abc123def456\u0022,\u0022tag_def456ghi789\u0022]}"
+                    "raw": "{\u0022description\u0022:\u0022Updated description for the operation\u0022,\u0022tag_ids\u0022:[\u0022tag_abc123def456\u0022,\u0022tag_def456ghi789\u0022],\u0022protection_mode\u0022:\u0022blocking\u0022}"
                   }
                 }
               }
@@ -177998,6 +180574,166 @@
           }
         }
       },
+      "ListSchemas200Response": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/ListSchemas200ResponseMeta"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListSchemas200ResponseDataItem"
+            }
+          }
+        }
+      },
+      "UploadSchema201Response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "content_hash": {
+            "type": "string"
+          },
+          "uploaded_at": {
+            "type": "string"
+          },
+          "is_applied": {
+            "type": "boolean"
+          },
+          "applied_at": {
+            "x-postman-observed-null": true
+          },
+          "active_operations_count": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "operations": {
+            "$ref": "#/components/schemas/UploadSchema201ResponseOperations"
+          },
+          "tags": {
+            "$ref": "#/components/schemas/UploadSchema201ResponseTags"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UploadSchema201ResponseWarningsItem"
+            }
+          }
+        }
+      },
+      "RetrieveSchema200Response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "content_hash": {
+            "type": "string"
+          },
+          "uploaded_at": {
+            "type": "string"
+          },
+          "is_applied": {
+            "type": "boolean"
+          },
+          "applied_at": {
+            "type": "string"
+          },
+          "active_operations_count": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "ApplySchemaRequest": {
+        "type": "object",
+        "properties": {
+          "protection_mode": {
+            "type": "string"
+          },
+          "expected_content_hash": {
+            "type": "string"
+          }
+        }
+      },
+      "ApplySchema200Response": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "$ref": "#/components/schemas/ApplySchema200ResponseSchema"
+          },
+          "counts": {
+            "$ref": "#/components/schemas/ApplySchema200ResponseCounts"
+          }
+        }
+      },
+      "ListOperationsParsedFromASchema200Response": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/ListOperationsParsedFromASchema200ResponseMeta"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListOperationsParsedFromASchema200ResponseDataItem"
+            }
+          },
+          "inventoried_count": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "ListTagsParsedFromASchema200Response": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/ListTagsParsedFromASchema200ResponseMeta"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListTagsParsedFromASchema200ResponseDataItem"
+            }
+          },
+          "inventoried_count": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "ListSchemaViolations200Response": {
+        "type": "object",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/ListSchemaViolations200ResponseMeta"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListSchemaViolations200ResponseDataItem"
+            }
+          }
+        }
+      },
       "ListDiscoveredOperations200Response": {
         "type": "object",
         "properties": {
@@ -178088,6 +180824,9 @@
           "rps": {
             "type": "integer",
             "format": "int64"
+          },
+          "protection_mode": {
+            "type": "string"
           }
         }
       },
@@ -178201,6 +180940,18 @@
           },
           "rps": {
             "type": "number"
+          },
+          "protection_mode": {
+            "type": "string"
+          },
+          "schema_id": {
+            "type": "string"
+          },
+          "schema_filename": {
+            "type": "string"
+          },
+          "schema_content_hash": {
+            "type": "string"
           }
         }
       },
@@ -178215,6 +180966,9 @@
             "items": {
               "type": "string"
             }
+          },
+          "protection_mode": {
+            "type": "string"
           }
         }
       },
@@ -178256,6 +181010,18 @@
           },
           "rps": {
             "type": "number"
+          },
+          "protection_mode": {
+            "type": "string"
+          },
+          "schema_id": {
+            "type": "string"
+          },
+          "schema_filename": {
+            "type": "string"
+          },
+          "schema_content_hash": {
+            "type": "string"
           }
         }
       },
@@ -197757,6 +200523,319 @@
           }
         }
       },
+      "ListSchemas200ResponseMeta": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "ListSchemas200ResponseDataItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "content_hash": {
+            "type": "string"
+          },
+          "uploaded_at": {
+            "type": "string"
+          },
+          "is_applied": {
+            "type": "boolean"
+          },
+          "applied_at": {
+            "type": "string",
+            "nullable": true
+          },
+          "active_operations_count": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "UploadSchema201ResponseOperations": {
+        "type": "object",
+        "properties": {
+          "new_count": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "existing_count": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "UploadSchema201ResponseTags": {
+        "type": "object",
+        "properties": {
+          "new_count": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "existing_count": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "UploadSchema201ResponseWarningsItem": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      },
+      "ApplySchema200ResponseSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "content_hash": {
+            "type": "string"
+          },
+          "uploaded_at": {
+            "type": "string"
+          },
+          "is_applied": {
+            "type": "boolean"
+          },
+          "applied_at": {
+            "type": "string"
+          },
+          "active_operations_count": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "ApplySchema200ResponseCounts": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "created": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "updated": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "ListOperationsParsedFromASchema200ResponseMeta": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "ListOperationsParsedFromASchema200ResponseDataItem": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "inventoried": {
+            "type": "boolean"
+          },
+          "inventoried_operation_id": {
+            "type": "string"
+          },
+          "current_schema_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "inventoried_operation": {
+            "$ref": "#/components/schemas/ListOperationsParsedFromASchema200ResponseDataItemInventoriedOperation"
+          }
+        }
+      },
+      "ListTagsParsedFromASchema200ResponseMeta": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "ListTagsParsedFromASchema200ResponseDataItem": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "inventoried": {
+            "type": "boolean"
+          },
+          "inventoried_tag_id": {
+            "type": "string"
+          },
+          "inventoried_tag": {
+            "$ref": "#/components/schemas/ListTagsParsedFromASchema200ResponseDataItemInventoriedTag"
+          }
+        }
+      },
+      "ListSchemaViolations200ResponseMeta": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "ListSchemaViolations200ResponseDataItem": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "violation_category": {
+            "type": "string"
+          },
+          "violation_reason": {
+            "type": "string"
+          },
+          "violation_detail": {
+            "type": "string"
+          },
+          "operation_id": {
+            "type": "string"
+          },
+          "path_template": {
+            "type": "string"
+          },
+          "schema_id": {
+            "type": "string"
+          },
+          "schema_filename": {
+            "type": "string"
+          },
+          "schema_content_hash": {
+            "type": "string"
+          },
+          "config_version": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "remote_ip": {
+            "type": "string"
+          },
+          "user_agent": {
+            "type": "string"
+          },
+          "agent_response": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "service_response": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "response_size": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "response_time": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
       "ListDiscoveredOperations200ResponseMeta": {
         "type": "object",
         "properties": {
@@ -197847,6 +200926,18 @@
           },
           "rps": {
             "type": "number"
+          },
+          "protection_mode": {
+            "type": "string"
+          },
+          "schema_id": {
+            "type": "string"
+          },
+          "schema_filename": {
+            "type": "string"
+          },
+          "schema_content_hash": {
+            "type": "string"
           }
         }
       },
@@ -211132,6 +214223,39 @@
           }
         }
       },
+      "ListOperationsParsedFromASchema200ResponseDataItemInventoriedOperation": {
+        "type": "object",
+        "properties": {
+          "protection_mode": {
+            "type": "string"
+          },
+          "total_requests": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "invalid_requests": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "last_seen_at": {
+            "type": "string"
+          }
+        }
+      },
+      "ListTagsParsedFromASchema200ResponseDataItemInventoriedTag": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      },
       "BulkCreateOperations207ResponseDataItemOperation": {
         "type": "object",
         "properties": {
@@ -211171,6 +214295,9 @@
           "rps": {
             "type": "integer",
             "format": "int64"
+          },
+          "protection_mode": {
+            "type": "string"
           }
         }
       },
@@ -220300,8 +223427,12 @@
       "description": "These endpoints allow you to create and manage virtual keys, which are used to authenticate requests made through the AI Runtime Control gateway. Each virtual key can be configured with request-per-minute and token-per-minute rate limits, a spend-limit flag, and a failover policy.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n\n## Data model\n| Name | Type | Description |\n| --- | --- | --- |\n| access_token | string | The access token for this virtual key. This is only returned when the key is created or rotated, and cannot be retrieved again afterward. |\n| created_at | string | The date and time the key was created, in RFC 3339 format. |\n| customer_id | string | The ID of the customer account that owns the key. |\n| expires_at | string | The date and time the key expires, in RFC 3339 format. null if the key doesn\u0027t expire. |\n| id | string | The unique identifier of the virtual key. |\n| name | string | The display name of the virtual key. |\n| rpm_limit | integer | The requests-per-minute limit for this key. null if there is no limit. |\n| tpm_limit | integer | The tokens-per-minute limit for this key. null if there is no limit. |\n| updated_at | string | The date and time the key was last updated, in RFC 3339 format. |\n| user_id | string | The ID of the user who created the key. |\n| provider_connection_id | string | The ID of the provider connection to retry against. |\n| security_action | string | The action AI Firewall takes when it detects a violation on a request made with this key. |\n| security_enabled | boolean | Whether AI Firewall security is enabled for requests made with this key. |\n| spend_limit_enabled | boolean | Whether a spend limit is enabled for this key. This field cannot be set when the key is created; it can only be changed with this endpoint. |\n| spend_limit_enabled_on | string | The date and time spend_limit_enabled was last set to true, in RFC 3339 format.\nnull if the spend limit has never been enabled. This timestamp is not cleared when\nspend_limit_enabled is later set back to false, so it can be non-null even when\nthe spend limit is currently disabled. |\n| rate_limit_429_enabled | boolean | Whether a 429 Too Many Requests response from the provider triggers failover. |\n| server_error_5xx_enabled | boolean | Whether a 5xx server error response from the provider triggers failover. |\n| targets | array | The provider connections to retry against, in order. |\n| timeout_enabled | boolean | Whether a request timeout triggers failover. |\n| deleted_at | string | The date and time the key was deleted, in RFC 3339 format. null unless the key was deleted and include_deleted was used to retrieve it. |\n| last_used_at | string | The date and time the key was last used to make a request, in RFC 3339 format. null if the key has never been used. |\n| type | string | The type of the resource. |\n| user_name | string | The display name of the user who created the key. |\n| created_by | string | The display name of the user who created the key. |\n| limit | integer | The limit value used when making the request. |\n| next_cursor | string | The cursor to use to request the next page of results. null when there are no more results. |\n| prev_cursor | string | The cursor to use to request the previous page of results. null when there is no previous page. |\n| sort | string | The sort value used when making the request. |\n| total | integer | The count of results matching the request. |\n| meta | object | Metadata about the request. |"
     },
     {
+      "name": "API Security / API Enforcement",
+      "description": "API Enforcement provides functionality to validate live API traffic against an uploaded OpenAPI specification, including uploading specifications and applying them to a service\u0027s operations, reviewing the requests that failed validation, and choosing the initial protection mode for operations a schema introduces.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n\n## Data model\n| Name | Type | Description |\n| --- | --- | --- |\n| active_operations_count | integer | The number of operations currently using this schema as their validation source. The count reflects live state and decreases as operations are reassigned to another schema or deleted. |\n| applied_at | string | The timestamp when the schema\u0027s operations were first applied to the service, or null if they have never been applied. Applying the schema again does not change it. |\n| content_hash | string | The SHA-256 hash of the uploaded file\u0027s contents. Compare this value to detect changes without downloading the file. Send it back as expected_content_hash when applying the schema to have the apply rejected if the stored schema has changed since this response was read. |\n| filename | string | The original filename of the uploaded schema, taken from the filename query parameter sent with the upload. |\n| id | string | The unique identifier of the schema. |\n| is_applied | boolean | Whether the schema\u0027s operations have ever been applied to the service. True exactly when applied_at is not null. A schema that was applied and later superseded by another schema still reports true, with an active_operations_count of 0. |\n| size_bytes | integer | The size of the uploaded schema file, in bytes. |\n| uploaded_at | string | The timestamp when the schema was uploaded. |\n| counts | object | What the apply did, by outcome. created and updated sum to total. Applying a schema that has already been applied changes nothing and reports zero for all three. |\n| schema | object | An OpenAPI specification uploaded for a service. Uploading a schema does not create any operations until the schema is applied. |\n| warnings | array | Non-fatal problems found while parsing the schema. Warnings do not prevent the apply, and repeat what the upload response reported for this file. Omitted when there are no warnings. |\n| current_schema_id | string | The unique identifier of the schema currently used as the matching operation\u0027s validation source. Null when the operation does not exist yet, or exists with no validation source. When this value is set and differs from the schema being previewed, applying the previewed schema replaces the existing validation source, unless the previewed schema has already been applied, in which case applying it changes nothing. |\n| domain | string | The domain for the operation, derived from the schema\u0027s servers list. |\n| inventoried | boolean | Whether an operation matching this one already exists for the service. |\n| inventoried_operation | object | The matching operation\u0027s protection mode and traffic data. Returned only when inventoried is true and the request includes include=inventoried_operation. The traffic fields are observed over a window defined by the service and are null until traffic has been seen. |\n| inventoried_operation_id | string | The unique identifier of the matching operation. Returned only when inventoried is true. |\n| method | string | The HTTP method declared for the operation in the schema, in uppercase. |\n| path | string | The operation\u0027s path as matched against traffic. The path of the servers entry the operation was derived from is prepended to the path declared in the schema, and every path parameter is replaced with {cardinality}. For example, a server URL of https://example.com/v1 and a declared path of /reports/{id} give /v1/reports/{cardinality}, so this value does not necessarily match a key in the specification\u0027s paths object. |\n| tags | array | The names of the tags the matching inventory operation carries. Omitted when the matching inventory operation has no tags or the operation is not yet in the inventory. |\n| description | string | The description declared for the tag in the schema. |\n| inventoried_tag | object | The matching operation tag\u0027s stored record. Returned only when inventoried is true and the request includes include=inventoried_tag. The stored description may differ from the description the schema declares. |\n| inventoried_tag_id | string | The unique identifier of the matching operation tag. Returned only when inventoried is true. |\n| name | string | The name declared for the tag in the schema. |\n| operations | object | A count of the operations the schema declares, partitioned by whether each already existed for the service at the time of upload. |\n| agent_response | integer | The HTTP status code the agent produced for this request, which is 200 when status is log and a 4xx when status is block. This is not necessarily the status the client received; service_response, when present, reports the origin\u0027s status code. |\n| config_version | string | The SHA-256 hash of the compiled enforcement configuration the request was judged against. Violations that share this value were judged against the same configuration. It identifies a configuration build rather than a schema, so it cannot be resolved through the schema endpoints, and it remains meaningful for violations whose schema has since been replaced or deleted. |\n| host | string | The host the request was sent to. |\n| operation_id | string | The unique identifier of the operation the request matched. Omitted from violations in the no_match category, where no operation matched. |\n| path_template | string | The path template of the operation the request matched, with path variables left as placeholders. Compare it against path to see which concrete request exercised the template. Omitted from violations in the no_match category. |\n| remote_ip | string | The client IP address the request came from, IPv4 or IPv6. Omitted when the address was absent or could not be parsed. |\n| request_id | string | The unique identifier of the request that produced this violation, unique within a service. Send it back as the request_id filter to retrieve this violation on its own, or use it to correlate the violation with the same request in the Next-Gen WAF requests feed. |\n| response_size | integer | The size of the response body, in bytes. Omitted when the request produced no origin response. |\n| response_time | integer | The time the request took to serve, in milliseconds. Omitted when the request produced no origin response. |\n| schema_content_hash | string | The SHA-256 hash of that schema file\u0027s contents. Omitted under the same conditions as schema_id. Distinct from config_version, which identifies the compiled enforcement configuration rather than the file. |\n| schema_filename | string | The filename of the schema validating the operation the request matched. Omitted under the same conditions as schema_id. |\n| schema_id | string | The unique identifier of the schema validating the operation the request matched. Omitted from violations in the no_match category, from operations with no validation source, and from operations whose schema has since been deleted. schema_filename and schema_content_hash are omitted from exactly the same violations.\nThis reports the schema validating the operation now, which is not necessarily the one in effect when the request arrived. Where that distinction matters, compare config_version across violations instead. |\n| service_response | integer | The HTTP status code the origin returned. Omitted when the request never reached the origin, which is the usual case when status is block. |\n| status | string | What enforcement did with the request. log means the violation was recorded and the request continued to origin, and block means the request was rejected at the edge. This is the action taken on this one request rather than a configured setting, so it follows from the applicable protection mode but names the outcome, meaning a logging mode produces log and a blocking mode produces block. |\n| timestamp | string | The timestamp when the request that produced this violation arrived. |\n| user_agent | string | The User-Agent header of the request. Omitted when the request sent none. |\n| violation_category | string | Whether the request matched an operation. no_match means no operation matched the request at all, and mismatch means an operation matched and the request then failed one of that operation\u0027s constraints. This is not a closed set, so treat other values as possible. |\n| violation_detail | string | The name of the request field the violation is about, such as the query parameter or path variable that failed the check. Omitted when the violation names no single field. |\n| violation_reason | string | The specific check the request failed. Reasons prefixed no_match_ occur in the no_match category and reasons prefixed mismatch_ occur in the mismatch category. This is not a closed set, because enforcement can add reasons, so match on the prefix rather than on the full list. The current values are no_match_unknown_host, no_match_unknown_method, no_match_unknown_path, no_match_path_var_type, mismatch_required_query_param_missing, and mismatch_query_param_type. |\n| code | string | A stable, machine-readable identifier for the problem. |\n| detail | string | A human-readable description of the problem. |\n| limit | integer | The limit value used when making the request. |\n| page | integer | The page number returned, zero-indexed. |\n| total | integer | The total number of results matching the request, across all pages. |\n| expected_content_hash | string | The schema\u0027s content_hash as last read. If the stored schema no longer matches this value, nothing is applied and the request is rejected. Omit to apply unconditionally. |\n| protection_mode | string | The protection mode to assign to the operations this request introduces. off creates the operations without enforcing them, logging records traffic that violates the schema without blocking it, and blocking rejects violating requests. Operations that already have a validation source keep the protection mode they have. |\n| created | integer | The number of operations added to the service that did not exist before. |\n| updated | integer | The number of existing operations given this schema as their validation source. |\n| invalid_requests | integer | The number of requests observed for this operation that violated the schema, or null when no traffic has been observed. Counted over the same window as total_requests. |\n| last_seen_at | string | The timestamp when traffic for this operation was last observed, or null when no traffic has been observed. |\n| total_requests | integer | The total number of requests observed for this operation, or null when no traffic has been observed. |\n| inventoried_count | integer | The number of operations parsed from the schema that already exist for the service, counted across all pages and unaffected by the inventoried filter or by paging. When no filter is applied, the number that do not yet exist is total minus this value. |\n| meta | object | Metadata about the response. |\n| existing_count | integer | The number of operations declared by this schema that already exist for the service. |\n| new_count | integer | The number of operations declared by this schema that do not yet exist for the service. |"
+    },
+    {
       "name": "API Security / Operations",
-      "description": "Operations provide functionality to manage API operations discovered for a service, including listing, creating, updating, and deleting operations, as well as managing tags for organizing operations.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n\n## Data model\n| Name | Type | Description |\n| --- | --- | --- |\n| domain | string | The domain for the operation. |\n| id | string | The unique identifier of the discovered operation. |\n| last_seen_at | string | The timestamp when the operation was last seen in traffic. |\n| method | string | The HTTP method for the operation. |\n| path | string | The path for the operation, which may include path parameters. |\n| rps | number | Requests per second observed for this operation. |\n| updated_at | string | The timestamp when the operation was last updated. |\n| created_at | string | The timestamp when the operation was created. |\n| description | string | A description of what the operation does. |\n| status | string | The status of the operation. |\n| tag_ids | array | An array of operation tag IDs associated with this operation. |\n| count | integer | The number of operations associated with this operation tag. |\n| name | string | The name of the operation tag. |\n| reason | string | Error reason if the operation failed. |\n| status_code | integer | HTTP status code for this operation. |\n| operation_ids | array | List of operation IDs to add tags to. |\n| operations | array | List of operations to create. |"
+      "description": "Operations provide functionality to manage API operations discovered for a service, including listing, creating, updating, and deleting operations, managing tags for organizing operations, and setting the protection mode that determines how requests violating an operation\u0027s schema are handled.\n\u003E **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions\u0022) permissions.\n\n## Data model\n| Name | Type | Description |\n| --- | --- | --- |\n| domain | string | The domain for the operation. |\n| id | string | The unique identifier of the discovered operation. |\n| last_seen_at | string | The timestamp when the operation was last seen in traffic. |\n| method | string | The HTTP method for the operation. |\n| path | string | The path for the operation, which may include path parameters. |\n| rps | number | Requests per second observed for this operation. |\n| updated_at | string | The timestamp when the operation was last updated. |\n| created_at | string | The timestamp when the operation was created. |\n| description | string | A description of what the operation does. |\n| protection_mode | string | How this operation is enforced. off neither logs nor blocks traffic that violates the operation\u0027s validation source, logging records violating traffic without blocking it, and blocking rejects violating requests.\nAlways returned and never null. This value controls enforcement for the operation, and is only enforced while status is SAVED. An IGNORED operation keeps and reports its mode, which takes effect again if the operation is saved, including by applying a schema that declares it. |\n| schema_content_hash | string | The SHA-256 hash of that schema file\u0027s contents. Omitted under the same conditions as schema_id. |\n| schema_filename | string | The filename of the schema currently validating this operation. Omitted under the same conditions as schema_id. |\n| schema_id | string | The unique identifier of the schema currently validating this operation. Omitted when the operation has no validation source, which is the case for an operation created directly, an operation promoted from discovery, and an operation whose schema has been deleted. An operation acquires a validation source when a schema that declares it is applied, so this field cannot be written directly. |\n| status | string | The status of the operation. |\n| tag_ids | array | An array of operation tag IDs associated with this operation. |\n| count | integer | The number of operations associated with this operation tag. |\n| name | string | The name of the operation tag. |\n| reason | string | Error reason if the operation failed. |\n| status_code | integer | HTTP status code for this operation. |\n| operation_ids | array | List of operation IDs to add tags to. |\n| operations | array | List of operations to create. |"
     },
     {
       "name": "Authentication tokens / Automation Tokens",
@@ -220918,6 +224049,7 @@
     "Create speech: No saved responses: status codes and response schemas cannot be inferred.",
     "Bedrock InvokeModel: No saved responses: status codes and response schemas cannot be inferred.",
     "Bedrock InvokeModelWithResponseStream: No saved responses: status codes and response schemas cannot be inferred.",
+    "Download schema file: No saved responses: status codes and response schemas cannot be inferred.",
     "Remove an account-level list: Saved 204 response contains a body forbidden by HTTP semantics; retained only in x-postman-variants.",
     "Remove a workspace-level list: No saved responses: status codes and response schemas cannot be inferred.",
     "Retrieve observability data as a time series: Multiple Postman requests share this method and path. Inputs and responses are combined; x-postman-variants retains each source request and its correlations.",
@@ -221017,6 +224149,10 @@
     {
       "key": "key_id",
       "description": "The ID of the virtual key."
+    },
+    {
+      "key": "schema_id",
+      "description": "The unique identifier of the schema."
     },
     {
       "key": "operation_id",

@@ -69,7 +69,7 @@ namespace Soenneker.Fastly.OpenApiClient.ApiSecurity.V1.Services.Item.Operations
             return await RequestAdapter.SendAsync<global::Soenneker.Fastly.OpenApiClient.Models.RetrieveOperation200Response>(requestInfo, global::Soenneker.Fastly.OpenApiClient.Models.RetrieveOperation200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Partially update an existing operation associated with a specific service.&gt; **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions&quot;) permissions.
+        /// Partially update an existing operation associated with a specific service. Fields omitted from the request body retain their current values.Use this endpoint to change an existing operation&apos;s protection_mode. Operations created with the create operation and bulk create operations endpoints start with a protection mode of off. Applying a schema sets the mode for new operations and existing operations receiving a validation source for the first time. Operations that already have a validation source keep their current mode when a schema is applied.&gt; **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions&quot;) permissions.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Fastly.OpenApiClient.Models.UpdateOperation200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -126,7 +126,7 @@ namespace Soenneker.Fastly.OpenApiClient.ApiSecurity.V1.Services.Item.Operations
             return requestInfo;
         }
         /// <summary>
-        /// Partially update an existing operation associated with a specific service.&gt; **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions&quot;) permissions.
+        /// Partially update an existing operation associated with a specific service. Fields omitted from the request body retain their current values.Use this endpoint to change an existing operation&apos;s protection_mode. Operations created with the create operation and bulk create operations endpoints start with a protection mode of off. Applying a schema sets the mode for new operations and existing operations receiving a validation source for the first time. Operations that already have a validation source keep their current mode when a schema is applied.&gt; **Authorization**: [API token](/reference/api/auth-tokens) with at least [Engineer](/guides/organizations-and-accounts/user-and-account-management/about-user-roles-and-permissions&quot;) permissions.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -35,7 +35,7 @@ namespace Soenneker.Fastly.OpenApiClient.ApiSecurity.V1.Services.Item.Operations
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public OperationsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api-security/v1/services/{serviceId}/operations{?domain*,limit*,method*,page*,path*,status*,tag_id*}", pathParameters)
+        public OperationsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api-security/v1/services/{serviceId}/operations{?domain*,limit*,method*,page*,path*,schema_id*,status*,tag_id*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace Soenneker.Fastly.OpenApiClient.ApiSecurity.V1.Services.Item.Operations
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public OperationsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api-security/v1/services/{serviceId}/operations{?domain*,limit*,method*,page*,path*,status*,tag_id*}", rawUrl)
+        public OperationsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api-security/v1/services/{serviceId}/operations{?domain*,limit*,method*,page*,path*,schema_id*,status*,tag_id*}", rawUrl)
         {
         }
         /// <summary>
@@ -189,6 +189,16 @@ namespace Soenneker.Fastly.OpenApiClient.ApiSecurity.V1.Services.Item.Operations
 #else
             [QueryParameter("path")]
             public string Path { get; set; }
+#endif
+            /// <summary>Filter operations by the schema currently used as their validation source. Only operations whose schema_id matches this value are returned, so operations with no validation source never match. Combines with the other filters, including tag_id, in which case only this schema&apos;s operations that carry the tag are returned. An unknown or deleted schema ID returns an empty result set rather than an error.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("schema_id")]
+            public string? SchemaId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("schema_id")]
+            public string SchemaId { get; set; }
 #endif
             /// <summary>Filter operations by status. Defaults to SAVED if omitted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

@@ -6,6 +6,8 @@ using Soenneker.Fastly.OpenApiClient.ApiSecurity.V1.Services.Item.DiscoveredOper
 using Soenneker.Fastly.OpenApiClient.ApiSecurity.V1.Services.Item.Operations;
 using Soenneker.Fastly.OpenApiClient.ApiSecurity.V1.Services.Item.OperationsBulk;
 using Soenneker.Fastly.OpenApiClient.ApiSecurity.V1.Services.Item.OperationsBulkTags;
+using Soenneker.Fastly.OpenApiClient.ApiSecurity.V1.Services.Item.SchemaViolations;
+using Soenneker.Fastly.OpenApiClient.ApiSecurity.V1.Services.Item.Schemas;
 using Soenneker.Fastly.OpenApiClient.ApiSecurity.V1.Services.Item.Tags;
 using System.Collections.Generic;
 using System.IO;
@@ -38,6 +40,16 @@ namespace Soenneker.Fastly.OpenApiClient.ApiSecurity.V1.Services.Item
         public global::Soenneker.Fastly.OpenApiClient.ApiSecurity.V1.Services.Item.OperationsBulkTags.OperationsBulkTagsRequestBuilder OperationsBulkTags
         {
             get => new global::Soenneker.Fastly.OpenApiClient.ApiSecurity.V1.Services.Item.OperationsBulkTags.OperationsBulkTagsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The schemas property</summary>
+        public global::Soenneker.Fastly.OpenApiClient.ApiSecurity.V1.Services.Item.Schemas.SchemasRequestBuilder Schemas
+        {
+            get => new global::Soenneker.Fastly.OpenApiClient.ApiSecurity.V1.Services.Item.Schemas.SchemasRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The schemaViolations property</summary>
+        public global::Soenneker.Fastly.OpenApiClient.ApiSecurity.V1.Services.Item.SchemaViolations.SchemaViolationsRequestBuilder SchemaViolations
+        {
+            get => new global::Soenneker.Fastly.OpenApiClient.ApiSecurity.V1.Services.Item.SchemaViolations.SchemaViolationsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The tags property</summary>
         public global::Soenneker.Fastly.OpenApiClient.ApiSecurity.V1.Services.Item.Tags.TagsRequestBuilder Tags
