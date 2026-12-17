@@ -2,7 +2,7 @@
   "descriptionHash": "BE0E596C3AF787BE74BC93B8C2C4DA0F2F366FDAE501B84575F057A99A695FB427F0FAF4179E0588FB86BFC21DC35ECB38C7C1E64D926A5DAB004CE4889FACF3",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "FastlyOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Fastly.OpenApiClient",
